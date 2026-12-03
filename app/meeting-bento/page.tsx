@@ -117,6 +117,7 @@ export default function MeetingBentoPage() {
       label: "外送門檻",
       value: DELIVERY_TIERS.map((t) => `${t.range}滿 $${t.minimum.toLocaleString("en-US")}`).join("、"),
     },
+    { label: "食材", value: "台灣越光米、自製醬料，肉品與蔬菜檢驗後配送" },
     { label: "報帳", value: "可開立收據／發票" },
     {
       label: "加購茶飲",
