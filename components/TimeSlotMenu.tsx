@@ -53,6 +53,22 @@ function getStatus({ weekday, min }: { weekday: number; min: number }): Status {
   return { kind: "closed", message: `今日已打烊，${next} ${SITE.opens} 開始供應。可先用官方 LINE 預約。` };
 }
 
+/** 各時段推薦：只用菜單上有的品項 */
+const PICKS: Record<SlotId, { name: string; reason: string }[]> = {
+  morning: [
+    { name: "明太子厚蛋飯糰", reason: "早餐帶了就走" },
+    { name: "桂花烏龍（無糖）", reason: "無糖茶配御結" },
+  ],
+  noon: [
+    { name: "柚香炙燒豚御食盒", reason: "午餐、會議都適合" },
+    { name: "柚香炙燒豚肉炒麵", reason: "想換換口味吃麵" },
+  ],
+  afternoon: [
+    { name: "照燒雞飯糰", reason: "下午肚子餓墊一下" },
+    { name: "復刻紅茶", reason: "下午茶來一杯" },
+  ],
+};
+
 export default function TimeSlotMenu() {
   const [status, setStatus] = useState<Status | null>(null);
   const [selected, setSelected] = useState<SlotId>("noon");
@@ -77,6 +93,34 @@ export default function TimeSlotMenu() {
           <span className="block text-xs text-ink-soft">營業時間：{HOURS_TEXT}</span>
         </p>
       )}
+      {status && (() => {
+        const pickSlot: SlotId = status.kind === "closed" ? "morning" : status.slot;
+        const heading =
+          status.kind === "open" ? "現在推薦" : status.kind === "soon" ? "午餐推薦（11:40 開始）" : "下次開店推薦（可先 LINE 預約）";
+        return (
+          <section aria-label={heading} className="mb-4 rounded border border-accent/30 bg-paper p-4">
+            <h3 className="font-serif text-base font-bold text-brand">{heading}</h3>
+            <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+              {PICKS[pickSlot].map((p) => {
+                const d = dishByName(p.name);
+                const item = MENU.flatMap((c) => c.items).find((i) => i.name === p.name);
+                const body = (
+                  <>
+                    <span className="font-bold">{p.name}</span>
+                    {item && <span className="ml-2 font-num text-accent">${item.price}</span>}
+                    <span className="block text-xs text-ink-soft">{p.reason}</span>
+                  </>
+                );
+                return (
+                  <li key={p.name} className="rounded border border-brand/10 bg-white/60 px-3 py-2 text-sm">
+                    {d ? <Link href={`/menu/${d.slug}`} className="block hover:text-brand">{body}</Link> : body}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })()}
       <a
         href="/meeting-bento"
         className="mb-4 flex items-center justify-between gap-3 rounded border border-brand bg-brand px-4 py-3 text-white"
