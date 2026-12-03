@@ -10,7 +10,7 @@ import { SITE } from "@/lib/data";
 const PATH = "/guide/taipei-meeting-bento";
 const title = "台北會議餐盒怎麼挑？訂幾個能外送、怎麼報帳？2026 最新完整解析｜摳門製研所";
 const description =
-  "雙連站、馬偕醫院旁的日式會議餐盒，4 款葷食均一價 $150，可開收據／發票。介紹每款特色、配菜、外送門檻與訂購方式。";
+  "雙連站、馬偕醫院旁的日式會議餐盒，台灣越光米、自製醬料，4 款葷食均一價 $150，可開收據／發票。介紹每款特色、配菜、外送門檻與訂購方式。";
 
 export const metadata: Metadata = {
   title,
@@ -54,10 +54,10 @@ export default function Page() {
         inLanguage: "zh-TW",
         mainEntityOfPage: url,
         image: `${SITE.siteUrl}/og.jpg`,
-        author: { "@type": "Organization", name: SITE.fullName },
+        author: { "@type": "Organization", name: SITE.nameZh, url: SITE.siteUrl },
         publisher: { "@type": "Organization", name: SITE.fullName },
         datePublished: "2026-11-25",
-        dateModified: "2026-11-25",
+        dateModified: "2026-12-03",
       },
       {
         "@type": "FAQPage",
@@ -174,6 +174,15 @@ export default function Page() {
           御食盒用分格盒裝，主菜和飯放在一區，配菜分格擺放。照片中可看到玉子燒、烤櫛瓜、高麗菜紅蘿蔔絲、玉米、白蘿蔔、豆腐、竹輪、牛蒡絲等配菜，實際以當日供應為準。
         </p>
 
+        <h3 className="mt-6 font-serif text-lg font-bold text-brand">食材從哪裡來？</h3>
+        <p className="mt-2"><strong>米用台灣越光米，醬料自己做，肉品與蔬菜都經過檢驗才配送進店。</strong></p>
+        <ol className="mt-3 list-decimal space-y-2 pl-5">
+          <li><strong>台灣越光米</strong>：米粒Q彈、冷了也不容易變硬，會議時間拖長也好吃。</li>
+          <li><strong>自製醬料</strong>：柚香、味噌、檸檬蜜汁、照燒等醬料都由店內自己調，不是買現成的醬包。</li>
+          <li><strong>檢驗後配送的肉品與蔬菜</strong>：肉品、蔬菜都經過檢驗才配送到店，請客的人可以放心。</li>
+        </ol>
+        <p className="mt-2">「對自己摳門，對客人大方」：能省的是店裡的開銷，不是食材。</p>
+
         <h2 id="steps" className="mt-10 scroll-mt-24 font-serif text-2xl font-bold text-brand">怎麼訂？3 步驟與外送門檻</h2>
         <p className="mt-2"><strong>前一天用 LINE 或電話預約，達距離門檻就免運送到。</strong></p>
         <ol className="mt-3 list-decimal space-y-2 pl-5">
@@ -207,6 +216,11 @@ export default function Page() {
           </a>
           <Link href="/meeting-bento" className="inline-flex items-center justify-center rounded border border-brand/30 px-5 py-3 text-brand">看完整會議餐盒頁</Link>
         </div>
+        <aside className="mt-10 rounded border border-brand/15 bg-paper p-5" aria-label="作者">
+          <p className="text-xs text-ink-soft">作者</p>
+          <p className="mt-1 font-serif text-lg font-bold text-brand">{SITE.nameZh}</p>
+          <p className="mt-1 text-sm">位於{SITE.address}，雙連捷運站、馬偕醫院旁的日式職人手作餐盒店，提供三角御結、日式炒麵與會議餐盒。</p>
+        </aside>
       </main>
     </PageShell>
   );
