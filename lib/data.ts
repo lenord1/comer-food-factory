@@ -7,8 +7,8 @@ export const SITE = {
   nameZh: "摳門製研所",
   nameEn: "comer food factory",
   fullName: "摳門製研所（comer food factory）",
-  // 目前的正式網址（Vercel）。之後換自訂網域時，改這裡或在 Vercel 設定 NEXT_PUBLIC_SITE_URL。
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://comer-food-factory-dadz.vercel.app",
+  // 正式網址（自訂網域 comer.tw，apex 會 308 轉到 www）。也可在 Vercel 設定 NEXT_PUBLIC_SITE_URL 覆寫。
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.comer.tw",
   phoneDisplay: "02-2799-0735",
   phoneHref: "tel:+886227990735",
   phoneIntl: "+886-2-2799-0735",
