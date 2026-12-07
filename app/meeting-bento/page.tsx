@@ -55,6 +55,10 @@ const STEPS = [
 
 const MEETING_FAQ = [
   {
+    q: "會議餐盒用的是什麼食材？",
+    a: "米用台南越光米，豬肉選用西班牙豬肉，蔬菜每日新鮮配送，醬料由店內自己調製。",
+  },
+  {
     q: "會議餐盒最少要訂幾個才能外送？",
     a: `外送以訂購金額計算門檻。只訂 $${PRICE} 餐盒的話，1 公里內約 7 個（$${(7 * PRICE).toLocaleString("en-US")}）即可外送；距離越遠門檻越高，5 公里以上需滿 $2,500；達門檻免運費。`,
   },
@@ -117,7 +121,7 @@ export default function MeetingBentoPage() {
       label: "外送門檻",
       value: DELIVERY_TIERS.map((t) => `${t.range}滿 $${t.minimum.toLocaleString("en-US")}`).join("、"),
     },
-    { label: "食材", value: "台灣越光米、自製醬料，肉品與蔬菜檢驗後配送" },
+    { label: "食材", value: "台南越光米、西班牙豬肉、蔬菜每日新鮮配送，醬料自製" },
     { label: "報帳", value: "可開立收據／發票" },
     {
       label: "加購茶飲",

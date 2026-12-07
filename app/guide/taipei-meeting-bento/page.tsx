@@ -10,7 +10,7 @@ import { SITE } from "@/lib/data";
 const PATH = "/guide/taipei-meeting-bento";
 const title = "台北會議餐盒怎麼挑？訂幾個能外送、怎麼報帳？2026 最新完整解析｜摳門製研所";
 const description =
-  "雙連站、馬偕醫院旁的日式會議餐盒，台灣越光米、自製醬料，4 款葷食均一價 $150，可開收據／發票。介紹每款特色、配菜、外送門檻與訂購方式。";
+  "雙連站、馬偕醫院旁的日式會議餐盒，台南越光米、西班牙豬肉、蔬菜每日新鮮配送，4 款葷食均一價 $150，可開收據／發票。介紹每款特色、配菜、外送門檻與訂購方式。";
 
 export const metadata: Metadata = {
   title,
@@ -37,6 +37,7 @@ const BENTOS = [
 const FAQ = [
   { q: "公司開會便當到底要訂幾個才能外送？", a: "只訂 $150 餐盒的話，1 公里內約 7 盒（$1,050）即可外送，距離越遠門檻越高，達門檻免運費。" },
   { q: "臨時要開會，今天訂今天送可以嗎？", a: "外送不接受當天預約，請前一天預約。" },
+  { q: "會議餐盒的食材是哪裡來的？", a: "米用台南越光米，豬肉是西班牙豬肉，蔬菜每日新鮮配送，醬料店內自製。" },
   { q: "同事有人吃素，可以葷素混著訂嗎？", a: "可以，訂購時告知人數與葷素數量，蛋奶素可選日式烤素排御食盒（不含肉類，非全素）。" },
   { q: "行政要報帳，可以開發票打統編嗎？", a: "可以，企業行號訂購可開立收據或發票，請告知抬頭與統一編號。" },
   { q: "想自己去拿，店在哪、幾點開？", a: `${SITE.address}，${SITE.openDaysLabel} ${SITE.opens}–${SITE.closes}。` },
@@ -175,11 +176,12 @@ export default function Page() {
         </p>
 
         <h3 className="mt-6 font-serif text-lg font-bold text-brand">食材從哪裡來？</h3>
-        <p className="mt-2"><strong>米用台灣越光米，醬料自己做，肉品與蔬菜都經過檢驗才配送進店。</strong></p>
+        <p className="mt-2"><strong>米用台南越光米、豬肉用西班牙豬肉、蔬菜每日新鮮配送，醬料自己做。</strong></p>
         <ol className="mt-3 list-decimal space-y-2 pl-5">
-          <li><strong>台灣越光米</strong>：米粒Q彈、冷了也不容易變硬，會議時間拖長也好吃。</li>
+          <li><strong>台南越光米</strong>：米粒Q彈、冷了也不容易變硬，會議時間拖長也好吃。</li>
+          <li><strong>西班牙豬肉</strong>：柚香炙燒豚、檸檬蜜汁豚等豚肉餐盒，都使用西班牙豬肉。</li>
           <li><strong>自製醬料</strong>：柚香、味噌、檸檬蜜汁、照燒等醬料都由店內自己調，不是買現成的醬包。</li>
-          <li><strong>檢驗後配送的肉品與蔬菜</strong>：肉品、蔬菜都經過檢驗才配送到店，請客的人可以放心。</li>
+          <li><strong>蔬菜每日新鮮配送</strong>：配菜用的蔬菜每天新鮮配送進店，不囤貨。</li>
         </ol>
         <p className="mt-2">「對自己摳門，對客人大方」：能省的是店裡的開銷，不是食材。</p>
 

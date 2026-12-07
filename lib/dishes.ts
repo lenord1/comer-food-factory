@@ -195,7 +195,12 @@ function build(seed: Seed): Dish {
     answerLead,
     highlight,
     flavor: seed.flavor,
-    features: seed.features,
+    features: [
+      ...seed.features,
+      ...(seed.proteinLabel === "豚肉" ? ["西班牙豬肉"] : []),
+      ...(category !== "yakisoba" ? ["台南越光米"] : []),
+      "蔬菜每日新鮮配送",
+    ],
     proteinLabel: seed.proteinLabel,
     isVegetarian: Boolean(seed.isVegetarian),
     vegetarianLabel: seed.vegetarianLabel,
