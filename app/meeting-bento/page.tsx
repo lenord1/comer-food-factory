@@ -9,9 +9,9 @@ import { DELIVERY_RULE_SHORT, DELIVERY_TIERS, FAQ, SITE, SLOTS } from "@/lib/dat
 import { DISHES, DRINK_PAIRINGS } from "@/lib/dishes";
 
 const PATH = "/meeting-bento";
-const title = "台北會議餐盒推薦｜$150 均一價、可開發票、前一天預約外送｜摳門製研所 雙連站";
+const title = "台北會議便當・會議餐盒｜$150 均一價米飯餐盒、可開發票、前一天預約外送｜摳門製研所";
 const description =
-  "雙連站、馬偕醫院旁的日式會議餐盒，5 款均一價 $150（含 1 款蛋奶素），可開收據／發票。外送需前一天預約，1 公里內滿 $1,000 即可外送、達門檻免運費，官方 LINE 團訂。";
+  "台北會議便當、會議餐盒均一價 $150，主餐配台南越光米飯，豬肉用西班牙豬肉、蔬菜每日新鮮配送，5 款含 1 款蛋奶素。可開發票，前一天預約，1 公里內滿 $1,000 免運外送。雙連站、馬偕醫院旁。";
 
 export const metadata: Metadata = {
   title,
@@ -144,10 +144,10 @@ export default function MeetingBentoPage() {
         <div className="mt-6 grid gap-6 md:grid-cols-[1fr_22rem]">
           <div>
             <h1 className="font-serif text-3xl font-bold leading-snug text-brand md:text-4xl">
-              台北會議餐盒｜$150 均一價的日式御食餐盒
+              台北會議便當・會議餐盒｜$150 均一價的日式米飯餐盒
             </h1>
             <p className="mt-3 leading-relaxed">
-              摳門製研所的會議餐盒 5 款均一價 ${PRICE}，含 1 款蛋奶素（鍋邊素），可開立收據／發票。店在雙連捷運站 2
+              摳門製研所的會議便當（會議餐盒）5 款均一價 ${PRICE}，是主菜配台南越光米飯的日式餐盒，不是麵包點心盒；含 1 款蛋奶素（鍋邊素），可開立收據／發票。店在雙連捷運站 2
               號出口步行約 4 分鐘、馬偕紀念醫院旁。外送需前一天預約，1 公里內滿 $1,000 即可外送，達門檻免運費。
             </p>
 
