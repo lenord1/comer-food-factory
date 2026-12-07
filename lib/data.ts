@@ -28,8 +28,8 @@ export const SITE = {
   // Google 商家檔案（地圖導航、評論）
   googleBusinessUrl: "https://maps.app.goo.gl/16KjN31VZYaENarL9",
   priceRange: "$$",
-  // TODO(待確認)：以下為雙連街55號附近的概略座標，請以 Google Maps 校正後更新。
-  geo: { latitude: 25.0577, longitude: 121.5207 },
+  // 座標取自 Google 商家檔案（摳門製研所）。
+  geo: { latitude: 25.059335, longitude: 121.5189995 },
   openDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const,
   openDaysLabel: "週一至週五營業（週六、日公休）",
   opens: "08:10",

@@ -62,7 +62,6 @@ const jsonLd = {
     addressRegion: SITE.addressDetail.region,
     addressCountry: SITE.addressDetail.country,
   },
-  // TODO(待確認)：概略座標，需以 Google Maps 校正。
   geo: {
     "@type": "GeoCoordinates",
     latitude: SITE.geo.latitude,
