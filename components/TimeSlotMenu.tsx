@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Camera } from "lucide-react";
-import { MENU, SITE, SLOTS, TAGS, photoFor, type SlotId, type MenuCategory } from "@/lib/data";
+import { MENU, SITE, SLOTS, TAGS, photoFor, ILLUSTRATION_PHOTOS, type SlotId, type MenuCategory } from "@/lib/data";
 import { dishByName } from "@/lib/dishes";
 
 const WEEKDAY: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
@@ -217,6 +217,11 @@ export default function TimeSlotMenu() {
                           sizes="(min-width: 768px) 25vw, 50vw"
                           className="object-cover"
                         />
+                        {ILLUSTRATION_PHOTOS.has(photo) && (
+                          <span className="absolute bottom-1.5 right-1.5 rounded bg-ink/70 px-1.5 py-0.5 text-[10px] text-white">
+                            示意圖
+                          </span>
+                        )}
                       </div>
                     ) : (
                       /* 沒有照片的品項：4:3 佔位 */
