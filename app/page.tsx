@@ -119,18 +119,18 @@ export default function Home() {
 
         {/* 店內實拍：手作飯糰（真實照片，補強食物與品牌的視覺證據） */}
         <section aria-labelledby="photos" className="mx-auto max-w-6xl px-4 py-12">
-          <h2 id="photos" className={sectionTitle}>手作飯糰實拍</h2>
+          <h2 id="photos" className={sectionTitle}>手作三角御結實拍</h2>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
             {[
-              ["/photos/onigiri-seared-pork-1.jpg", "摳門製研所手作炙燒豬肉飯糰，炙燒豬肉鋪在米飯上，牛皮紙包裝印有摳字印章"],
-              ["/photos/onigiri-seared-pork-2.jpg", "雙連店內櫃台上的炙燒豬肉飯糰，以牛皮紙包裝並蓋上摳門製研所印章"],
+              ["/photos/onigiri-seared-pork-1.jpg", "摳門製研所手作三角御結，米飯上鋪烤豬肉，牛皮紙包裝印有摳字印章"],
+              ["/photos/onigiri-seared-pork-2.jpg", "雙連店內櫃台上的炙燒豚三角御結，以牛皮紙包裝並蓋上摳門製研所印章"],
             ].map(([src, alt]) => (
               <div key={src} className="relative aspect-[9/16] overflow-hidden rounded border border-brand/15 bg-oat">
                 <Image src={src} alt={alt} fill sizes="(min-width: 1152px) 34rem, 50vw" className="object-cover" />
               </div>
             ))}
           </div>
-          <p className="mt-2 text-xs text-ink-soft">店內實拍，實際以現場供應為準</p>
+          <p className="mt-2 text-xs text-ink-soft">店內實拍（右：炙燒豚三角御結），實際以現場供應為準</p>
         </section>
 
         {/* 3. 時段菜單 */}
