@@ -129,23 +129,11 @@ export const MENU: MenuCategory[] = [
 ];
 
 // ───── 餐點照片 ─────
-// 照片取自店家 DM（菜單）。DM 只有每個品類的代表照，所以：
-// - 御結、炒麵、餐盒：同品類共用一張示意圖；
-// - 素食品項不使用（代表照是葷食，避免誤導）；
-// - 飲品只有桂花烏龍與復刻紅茶有照片。
+// 只使用店家實拍照（不使用 AI 或示意圖）。沒有實拍的品項顯示佔位圖。
+// - 御食盒：各品項實拍；
+// - 飯糰：豬肉口味共用炙燒豚實拍、雞肉口味用照燒雞實拍；明太子厚蛋與素食沒有同類型照片，不放圖；
+// - 炒麵、飲品、素食：目前沒有實拍，不放圖。
 // 之後有各品項實拍照，直接在這裡對應品名即可。
-const CATEGORY_PHOTO: Partial<Record<MenuCategory["id"], string>> = {
-  onigiri: "/menu/onigiri.jpg",
-  noodle: "/menu/yakisoba.jpg",
-  bento: "/menu/bento.jpg",
-};
-
-const DRINK_PHOTO: Record<string, string> = {
-  "桂花烏龍（無糖）": "/menu/drink-osmanthus-oolong.jpg",
-  復刻紅茶: "/menu/drink-classic-black-tea.jpg",
-};
-
-// 御食餐盒各品項實拍照（店家提供）
 const BENTO_PHOTO: Record<string, string> = {
   "柚香炙燒豚御食盒": "/menu/bento-yuzu-pork.jpg",
   "味噌照燒雞御食盒": "/menu/bento-miso-teriyaki-chicken.jpg",
@@ -155,15 +143,16 @@ const BENTO_PHOTO: Record<string, string> = {
 
 const ONIGIRI_PHOTO: Record<string, string> = {
   "炙燒豚肉飯糰": "/menu/onigiri-aburi-pork.jpg",
+  "柚香豚肉飯糰": "/menu/onigiri-aburi-pork.jpg",
+  "辣味豚肉飯糰": "/menu/onigiri-aburi-pork.jpg",
   "照燒雞飯糰": "/menu/onigiri-teriyaki-chicken.jpg",
 };
 
 export function photoFor(categoryId: MenuCategory["id"], item: MenuItem): string | undefined {
-  if (categoryId === "drinks") return DRINK_PHOTO[item.name];
   if (item.tags?.includes("vegan") || item.tags?.includes("veg-friendly")) return undefined;
-  if (categoryId === "bento" && BENTO_PHOTO[item.name]) return BENTO_PHOTO[item.name];
-  if (categoryId === "onigiri" && ONIGIRI_PHOTO[item.name]) return ONIGIRI_PHOTO[item.name];
-  return CATEGORY_PHOTO[categoryId];
+  if (categoryId === "bento") return BENTO_PHOTO[item.name];
+  if (categoryId === "onigiri") return ONIGIRI_PHOTO[item.name];
+  return undefined;
 }
 
 export type SlotId = "morning" | "noon" | "afternoon";

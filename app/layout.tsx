@@ -51,8 +51,8 @@ const jsonLd = {
   logo: `${SITE.siteUrl}/logo.jpg`,
   image: [
     `${SITE.siteUrl}/og.jpg`,
-    `${SITE.siteUrl}/menu/bento.jpg`,
-    `${SITE.siteUrl}/menu/onigiri.jpg`,
+    `${SITE.siteUrl}/menu/bento-yuzu-pork.jpg`,
+    `${SITE.siteUrl}/menu/onigiri-aburi-pork.jpg`,
     `${SITE.siteUrl}/logo.jpg`,
   ],
   address: {
