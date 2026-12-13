@@ -36,7 +36,7 @@ const BENTOS = [
 
 const FAQ = [
   { q: "公司開會便當到底要訂幾個才能外送？", a: "只訂 $150 餐盒的話，1 公里內約 7 盒（$1,050）即可外送，距離越遠門檻越高，達門檻免運費。" },
-  { q: "臨時要開會，今天訂今天送可以嗎？", a: "外送不接受當天預約，請前一天預約。" },
+  { q: "臨時要開會，今天訂今天送可以嗎？", a: "外送不接受當天預約，請前一天 21:00 前預約。" },
   { q: "會議餐盒的食材是哪裡來的？", a: "米用台南越光米，豬肉是西班牙豬肉，蔬菜每日新鮮配送，醬料店內自製。" },
   { q: "同事有人吃素，可以葷素混著訂嗎？", a: "可以，訂購時告知人數與葷素數量，蛋奶素可選日式烤素排御食盒（不含肉類，非全素）。" },
   { q: "行政要報帳，可以開收據嗎？", a: "可以，本店提供收據（不開發票），請訂購時告知收據抬頭。" },
@@ -114,7 +114,7 @@ export default function Page() {
 
         <section id="answer" className="mt-8 scroll-mt-24 rounded border border-brand/15 bg-white/60 p-5">
           <h2 className="font-serif text-xl font-bold text-brand">先看答案</h2>
-          <p className="mt-2"><strong>會議餐盒每盒 $150 均一價，葷食 4 款加蛋奶素 1 款，可開收據，前一天預約，1 公里內滿 $1,000 免運外送。</strong></p>
+          <p className="mt-2"><strong>會議餐盒每盒 $150 均一價，葷食 4 款加蛋奶素 1 款，可開收據，前一天 21:00 前預約，1 公里內滿 $1,000 免運外送。</strong></p>
         </section>
 
         <h2 id="what" className="mt-10 scroll-mt-24 font-serif text-2xl font-bold text-brand">會議餐盒跟一般便當有什麼不同？</h2>
@@ -128,7 +128,7 @@ export default function Page() {
               <tr className="border-b border-brand/10"><td className="py-2">價格</td><td className="py-2">5 款均一價 $150</td><td className="py-2">依菜色不同</td></tr>
               <tr className="border-b border-brand/10"><td className="py-2">報帳</td><td className="py-2">可開收據</td><td className="py-2">視店家而定</td></tr>
               <tr className="border-b border-brand/10"><td className="py-2">葷素</td><td className="py-2">豚肉、雞肉、蛋奶素可混訂</td><td className="py-2">視店家而定</td></tr>
-              <tr><td className="py-2">外送</td><td className="py-2">前一天預約，達門檻免運</td><td className="py-2">視店家而定</td></tr>
+              <tr><td className="py-2">外送</td><td className="py-2">前一天 21:00 前預約，達門檻免運</td><td className="py-2">視店家而定</td></tr>
             </tbody>
           </table>
         </div>
@@ -189,9 +189,9 @@ export default function Page() {
         <p className="mt-2">「對自己摳門，對客人大方」：能省的是店裡的開銷，不是食材。</p>
 
         <h2 id="steps" className="mt-10 scroll-mt-24 font-serif text-2xl font-bold text-brand">怎麼訂？3 步驟與外送門檻</h2>
-        <p className="mt-2"><strong>前一天用 LINE 或電話預約，達距離門檻就免運送到。</strong></p>
+        <p className="mt-2"><strong>前一天 21:00 前用 LINE 或電話預約，達距離門檻就免運送到。</strong></p>
         <ol className="mt-3 list-decimal space-y-2 pl-5">
-          <li><strong>前一天預約</strong>：告知日期、送達時間、地址、人數與葷素數量。</li>
+          <li><strong>前一天 21:00 前預約</strong>：告知日期、送達時間、地址、人數與葷素數量。</li>
           <li><strong>店家確認</strong>：回覆距離、金額是否達門檻，以及口味分配。</li>
           <li><strong>準時送達或到店取</strong>：雙連捷運站 2 號出口步行約 4 分鐘。</li>
         </ol>
@@ -209,7 +209,7 @@ export default function Page() {
         </div>
 
         <h2 id="summary" className="mt-10 scroll-mt-24 font-serif text-2xl font-bold text-brand">總結：會議餐交給摳門製研所</h2>
-        <p className="mt-2"><strong>同價好算、可開收據、葷素都有，前一天預約就能免運送到。</strong></p>
+        <p className="mt-2"><strong>同價好算、可開收據、葷素都有，前一天 21:00 前預約就能免運送到。</strong></p>
         <p className="mt-2">訂會議餐最怕當天才發現送不到、口味分不均、報帳卡關。提早一天跟我們說人數和葷素，其他交給我們。</p>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">

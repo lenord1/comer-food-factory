@@ -9,9 +9,9 @@ import { DELIVERY_RULE_SHORT, DELIVERY_TIERS, FAQ, SITE, SLOTS } from "@/lib/dat
 import { DISHES, DRINK_PAIRINGS } from "@/lib/dishes";
 
 const PATH = "/meeting-bento";
-const title = "台北會議便當・會議餐盒｜$150 均一價米飯餐盒、可開收據、前一天預約外送｜摳門製研所";
+const title = "台北會議便當・會議餐盒｜$150 均一價米飯餐盒、可開收據、前一天 21:00 前預約外送｜摳門製研所";
 const description =
-  "台北會議便當、會議餐盒均一價 $150，主餐配台南越光米飯，豬肉用西班牙豬肉、蔬菜每日新鮮配送，5 款含 1 款蛋奶素。可開收據，前一天預約，1 公里內滿 $1,000 免運外送。雙連站、馬偕醫院旁。";
+  "台北會議便當、會議餐盒均一價 $150，主餐配台南越光米飯，豬肉用西班牙豬肉、蔬菜每日新鮮配送，5 款含 1 款蛋奶素。可開收據，前一天 21:00 前預約，1 公里內滿 $1,000 免運外送。雙連站、馬偕醫院旁。";
 
 export const metadata: Metadata = {
   title,
@@ -47,7 +47,7 @@ const EXAMPLES = [7, 10, 14, 17].map((n) => {
 });
 
 const STEPS = [
-  { title: "前一天以前用 LINE 告知", body: "日期、送達時間、地址、人數與葷素數量（蛋奶素請註明）。外送不接受當天預約。" },
+  { title: "前一天 21:00 前用 LINE 告知", body: "日期、送達時間、地址、人數與葷素數量（蛋奶素請註明）。外送不接受當天預約。" },
   { title: "店家回覆確認", body: "確認送達距離、金額是否達外送門檻，以及餐盒口味分配。" },
   { title: "提供收據資訊", body: "需要報帳請告知收據抬頭。" },
   { title: "依約送達或到店自取", body: `午間 ${NOON?.timeLabel ?? "11:40–14:00"} 供應，自取地點：${SITE.address}。` },
@@ -148,7 +148,7 @@ export default function MeetingBentoPage() {
             </h1>
             <p className="mt-3 leading-relaxed">
               摳門製研所的會議便當（會議餐盒）5 款均一價 ${PRICE}，是主菜配台南越光米飯的日式餐盒，不是麵包點心盒；含 1 款蛋奶素（鍋邊素），可開立收據。店在雙連捷運站 2
-              號出口步行約 4 分鐘、馬偕紀念醫院旁。外送需前一天預約，1 公里內滿 $1,000 即可外送，達門檻免運費。
+              號出口步行約 4 分鐘、馬偕紀念醫院旁。外送需前一天 21:00 前預約，1 公里內滿 $1,000 即可外送，達門檻免運費。
             </p>
 
             <section aria-labelledby="quick" className="mt-5 rounded border border-brand/30 bg-white/70 p-5">

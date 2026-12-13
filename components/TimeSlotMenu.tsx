@@ -127,7 +127,7 @@ export default function TimeSlotMenu() {
       >
         <span>
           <span className="block font-serif text-base font-bold">會議餐盒・均一價 $150</span>
-          <span className="block text-xs opacity-90">5 款葷素可選・前一天預約可外送・可開收據</span>
+          <span className="block text-xs opacity-90">5 款葷素可選・前一天 21:00 前預約可外送・可開收據</span>
         </span>
         <span className="shrink-0 rounded bg-paper px-3 py-1.5 text-sm font-bold text-brand">看餐盒 →</span>
       </a>

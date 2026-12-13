@@ -87,7 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 
 <div class="notice">
 選好餐點與數量，總計會自動計算；按「送出訂單」後，<span id="how">訂單會直接送到店家</span>，<b>店家回覆確認後才算訂購完成</b>。<br>
-外送<b>僅供商務餐盒</b>（御食餐盒，飲品可加購），<span class="pickup-text">三角御結與炒麵請到店自取。</span>外送需<b>前一天預約</b>（不接受當天外送），<b>外送時間 10:00 起、最低 $1,000</b>，達門檻免運：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5 公里以上滿 $2,500。
+外送<b>僅供商務餐盒</b>（御食餐盒，飲品可加購），<span class="pickup-text">三角御結與炒麵請到店自取。</span>外送需<b>前一天 21:00 前預約</b>（不接受當天外送），<b>外送時間 10:00 起、最低 $1,000</b>，達門檻免運：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5 公里以上滿 $2,500。
 </div>
 
 <section>
@@ -305,6 +305,11 @@ return t? `還差 ${money(1000-t)} 達外送最低門檻 $1,000，未達門檻�
 : "外送門檻：1km內 $1,000｜1–3km $1,500｜3–5km $2,000｜5km以上 $2,500";
 }
 const DELIVERY_START = 10*60; /* 外送時間 10:00 起 */
+/* 前一天晚上 9 點（台北時間）截止，不接當天單 */
+function pastCutoff(date){
+return Date.now() >= Date.parse(date+"T21:00:00+08:00") - 86400000;
+}
+const CUTOFF_MSG = "需在前一天晚上 9 點前預訂，不接當天單。請改選日期，或來電 02-2799-0735 詢問。";
 function deliveryTooEarly(time){
 if(state.mode!=="delivery" || !time) return false;
 const [h,m] = time.split(":").map(Number);
@@ -316,15 +321,8 @@ const date = $("f-date").value, time = $("f-time").value;
 if(date){
 const d = new Date(date+"T00:00:00"), today = new Date(); today.setHours(0,0,0,0);
 if(d.getDay()===0 || d.getDay()===6) w.push("週六、日公休，請改選週一至週五。");
-if(state.mode==="delivery" && d.getTime()===today.getTime())
-w.push("外送需前一天預約，不接受當天外送；如需今天用餐，請來電 02-2799-0735 詢問。");
 if(d < today) w.push("日期已過去，請重新選擇。");
-if(time && d.getTime()===today.getTime()){
-const [h,m] = time.split(":").map(Number);
-const now = new Date();
-if(h*60+m <= now.getHours()*60+now.getMinutes())
-w.push("所選時間已經過去，請改選稍晚的時間或來電 02-2799-0735 確認。");
-}
+else if(pastCutoff(date)) w.push(CUTOFF_MSG);
 }
 if(deliveryTooEarly(time))
 w.push("外送時間從 10:00 開始，請改選 10:00 之後的時間。");
@@ -451,7 +449,7 @@ else{
 const d = new Date($("f-date").value+"T00:00:00"), today = new Date(); today.setHours(0,0,0,0);
 if(d.getDay()===0 || d.getDay()===6) errs.push("週六、日公休，請改選週一至週五");
 if(d < today) errs.push("日期已過去，請重新選擇");
-else if(state.mode==="delivery" && d.getTime()===today.getTime()) errs.push("外送需前一天預約，請改選日期");
+else if(pastCutoff($("f-date").value)) errs.push(CUTOFF_MSG);
 }
 if(!$("f-time").value) errs.push("請選時間");
 if(deliveryTooEarly($("f-time").value)) errs.push("外送時間從 10:00 開始，請改選 10:00 之後的時間");
@@ -544,8 +542,8 @@ catch(e){ ta.focus(); ta.select(); $("copy-btn").textContent = "請長按上方�
 };
 
 /* 日期欄位不讓選過去的日期（用本地日期，避免時區差一天） */
-const _now = new Date();
-$("f-date").min = `${_now.getFullYear()}-${String(_now.getMonth()+1).padStart(2,"0")}-${String(_now.getDate()).padStart(2,"0")}`;
+/* 可選的最早日期：21:00 前是明天，之後是後天（台北時間） */
+$("f-date").min = new Date(Date.now() + (8+3)*3600000 + 86400000).toISOString().slice(0,10);
 
 const saved = loadSaved();
 if(saved){

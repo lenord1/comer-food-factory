@@ -56,7 +56,7 @@ export default function SiteFooter() {
           <p className="font-num tabular-nums">
             {SITE.opens}–{SITE.closes}
           </p>
-          <p className="mt-2 text-ink-soft">會議餐盒外送需前一天預約</p>
+          <p className="mt-2 text-ink-soft">會議餐盒外送需前一天 21:00 前預約</p>
         </div>
 
       </div>
