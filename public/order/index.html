@@ -87,7 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 
 <div class="notice">
 選好餐點與數量，總計會自動計算；按「送出訂單」後，<span id="how">訂單會直接送到店家</span>，<b>店家回覆確認後才算訂購完成</b>。<br>
-外送<b>僅供商務餐盒</b>（御食餐盒，飲品可加購），<span class="pickup-text">三角御結與炒麵請到店自取。</span>外送需<b>前一天 21:00 前預約</b>（不接受當天外送），<b>外送時間 10:00 起、最低 $1,000</b>，依距離達門檻免運：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5 公里以上滿 $2,500、北投區滿 $3,000。
+外送<b>僅供商務餐盒</b>（御食餐盒，飲品可加購），<span class="pickup-text">三角御結與炒麵請到店自取。</span>外送需<b>前一天 21:00 前預約</b>（不接受當天外送），<b>外送時間 10:00 起、最低 $1,000</b>，依距離達門檻免運：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5–5.5 公里滿 $2,500、北投區滿 $3,000（僅外送台北市，北投區以外最遠 5.5 公里）。
 </div>
 
 <section>
@@ -308,7 +308,7 @@ const need = deliveryMin(), known = areaPlace && $("f-place").value.trim() === a
 const where = known? `此地址距摳門約 ${(areaMeters/1000).toFixed(1)} 公里，` : "";
 if(t>=need) return known || need===3000? `${where}已達外送門檻 ${money(need)}，免運費` : "金額依地址距離而定，請查詢可送時段確認門檻";
 return t? `${where}還差 ${money(need-t)} 達外送門檻 ${money(need)}${PICKUP_ENABLED? "（可加購餐點湊額，或改到店自取）": "（可加購餐點湊額）"}`
-: "外送門檻：1km內 $1,000｜1–3km $1,500｜3–5km $2,000｜5km以上 $2,500｜北投區 $3,000";
+: "外送門檻：1km內 $1,000｜1–3km $1,500｜3–5km $2,000｜5–5.5km $2,500｜北投區 $3,000（僅送台北市）";
 }
 const DELIVERY_START = 10*60; /* 外送時間 10:00 起 */
 /* 前一天晚上 9 點（台北時間）截止，不接當天單 */
@@ -391,6 +391,13 @@ const place = $("f-place").value.trim();
 if(/北投/.test(place)) return 3000;
 return place === areaPlace && areaMin? areaMin: 1000;
 }
+let farPlace = "", farMsg = "";
+function areaError(){
+const place = $("f-place").value.trim();
+if(!place) return "";
+if(!/[台臺]北市/.test(place) || /新北/.test(place)) return "目前只外送台北市，地址請從「台北市○○區」開始填寫";
+return place === farPlace? farMsg: "";
+}
 let slotSig = "", slots = null, lastManual = false; /* slots=null 代表需店家人工確認 */
 function boxCount(){
 return Object.keys(state.q).reduce((n,k) => n + (k.endsWith("御食盒")? (state.q[k]||0): 0), 0);
@@ -429,6 +436,7 @@ drawSlots();
 $("slot-btn").onclick = async () => {
 const date = $("f-date").value, place = $("f-place").value.trim(), boxes = boxCount();
 if(!date || !place || !boxes){ $("slot-msg").textContent = "請先選餐盒數量，並填日期與外送地址。"; return; }
+if(areaError()){ $("slot-msg").textContent = areaError(); return; }
 const sig = currentSig();
 $("slot-btn").disabled = true; $("slot-msg").textContent = "查詢中…";
 try{
@@ -438,7 +446,8 @@ const data = await res.json();
 if(data.minimum !== undefined){ areaPlace = place; areaMin = data.minimum; areaMeters = data.meters; }
 if(data.ok){ slotSig = sig; slots = data.slots; }
 else if(data.manual){ slotSig = sig; slots = null; $("slot-msg").textContent = "目前無法自動確認車程。您仍可填時間送出，店家會再與您確認能否配送。"; }
-else { slotSig = ""; slots = null; $("slot-msg").textContent = data.error || "查詢失敗，請再試一次。"; }
+else { slotSig = ""; slots = null; $("slot-msg").textContent = data.error || "查詢失敗，請再試一次。";
+if(/超出外送範圍/.test(data.error||"")){ farPlace = place; farMsg = data.error; } }
 }catch(e){
 slotSig = sig; slots = null; $("slot-msg").textContent = "查詢失敗。您仍可填時間送出，店家會再與您確認能否配送。";
 }
@@ -523,7 +532,8 @@ else if(pastCutoff($("f-date").value)) errs.push(CUTOFF_MSG);
 }
 if(!$("f-time").value) errs.push("請選時間");
 if(state.mode==="delivery" && ORDER_API_URL && $("f-place").value.trim()){
-if(slotSig !== currentSig()) errs.push("請先按「查詢可送時段」");
+if(areaError()) errs.push(areaError());
+else if(slotSig !== currentSig()) errs.push("請先按「查詢可送時段」");
 else if(slots && !slots.includes($("f-time").value)) errs.push("請點選可送時段");
 }
 if(deliveryTooEarly($("f-time").value)) errs.push("外送時間從 10:00 開始，請改選 10:00 之後的時間");
