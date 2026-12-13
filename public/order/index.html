@@ -109,12 +109,19 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 
 <div class="grid">
 <div><label id="date-label">外送日期</label><input type="date" id="f-date"></div>
-<div><label id="time-label">外送時間（10:00 起）</label><input type="time" id="f-time" min="10:00"></div>
+<div><label id="time-label">外送時間（10:00 起）</label><input type="time" id="f-time" min="10:00" max="17:00"></div>
 </div>
 
 <div id="place-wrap">
 <label>外送地點（公司名稱、地址、樓層）</label>
 <input id="f-place" placeholder="例如：○○公司，台北市中山區○○路 1 號 5 樓" autocomplete="street-address">
+</div>
+
+<div id="slot-wrap" style="margin:10px 0">
+<button type="button" id="slot-btn" style="width:100%;padding:12px;font-size:16px;font-weight:700;border:2px solid #c0392b;border-radius:10px;background:#fff;color:#c0392b">查詢可送時段</button>
+<div id="slot-msg" role="status" style="margin:8px 0;font-size:14px"></div>
+<div id="slot-list" style="display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow-y:auto"></div>
+<div style="font-size:12px;color:#8a7a63;margin-top:6px">車程由 Google Maps 計算，查詢時地址會傳給 Google（<a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener">Google 地圖條款</a>、<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a>）。</div>
 </div>
 
 <div class="grid">
@@ -349,6 +356,7 @@ return state.mode==="delivery" && total>0 && total<1000;
 }
 let warnConfirmedFor = "";
 function update(){
+refreshSlots();
 warnConfirmedFor = "";
 $("fallback").style.display = "none";
 $("copy-btn").textContent = "複製訂單";
@@ -377,6 +385,62 @@ $("warn").classList.toggle("show", w.length>0);
 }
 
 /* ---------- 訂單文字（沿用店家原本的格式） ---------- */
+/* ---------- 可送時段（後台依車程計算） ---------- */
+let slotSig = "", slots = null, lastManual = false; /* slots=null 代表需店家人工確認 */
+function boxCount(){
+return Object.keys(state.q).reduce((n,k) => n + (k.endsWith("御食盒")? (state.q[k]||0): 0), 0);
+}
+function currentSig(){ return [$("f-date").value, $("f-place").value.trim(), boxCount()].join("|"); }
+function drawSlots(){
+const list = $("slot-list"); list.innerHTML = "";
+if(!slots || slotSig !== currentSig()) return;
+slots.forEach(t => {
+const b = document.createElement("button");
+b.type = "button"; b.textContent = t;
+const on = $("f-time").value === t;
+b.style.cssText = "padding:9px 0;width:68px;font-size:15px;border-radius:8px;border:1px solid #d8c9ae;" + (on? "background:#c0392b;color:#fff;font-weight:700": "background:#fff;color:#2b2118");
+b.onclick = () => { $("f-time").value = t; update(); };
+list.appendChild(b);
+});
+}
+function nearestSlot(time){
+const min = t => Number(t.slice(0,2))*60 + Number(t.slice(3,5));
+return slots.reduce((a,b) => Math.abs(min(b)-min(time)) < Math.abs(min(a)-min(time))? b: a);
+}
+function refreshSlots(){
+$("slot-wrap").style.display = state.mode==="delivery" && ORDER_API_URL? "": "none";
+if(slotSig && slotSig !== currentSig()){
+slotSig = ""; slots = null;
+$("slot-msg").textContent = "日期、地址或盒數已變更，請重新查詢可送時段。";
+} else if(slotSig && slots){
+const t = $("f-time").value;
+$("slot-msg").textContent = !slots.length? "這天已排滿，請改日期或來電 02-2799-0735。"
+: !t? "請點選送達時間："
+: slots.includes(t)? "已選 " + t
+: t + " 無法配送，最接近的可訂時間是 " + nearestSlot(t) + "。";
+}
+drawSlots();
+}
+$("slot-btn").onclick = async () => {
+const date = $("f-date").value, place = $("f-place").value.trim(), boxes = boxCount();
+if(!date || !place || !boxes){ $("slot-msg").textContent = "請先選餐盒數量，並填日期與外送地址。"; return; }
+const sig = currentSig();
+$("slot-btn").disabled = true; $("slot-msg").textContent = "查詢中…";
+try{
+const res = await fetch(ORDER_API_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
+body: JSON.stringify({ action:"slots", date, place, boxes }) });
+const data = await res.json();
+if(data.ok){ slotSig = sig; slots = data.slots; }
+else if(data.manual){ slotSig = sig; slots = null; $("slot-msg").textContent = "目前無法自動確認車程。您仍可填時間送出，店家會再與您確認能否配送。"; }
+else { slotSig = ""; slots = null; $("slot-msg").textContent = data.error || "查詢失敗，請再試一次。"; }
+}catch(e){
+slotSig = sig; slots = null; $("slot-msg").textContent = "查詢失敗。您仍可填時間送出，店家會再與您確認能否配送。";
+}
+$("slot-btn").disabled = false;
+if(sig !== currentSig()){ slotSig = sig; }
+refreshSlots();
+};
+
 function orderText(orderId){
 const c = calc();
 const receipt = $("f-receipt").value;
@@ -430,7 +494,7 @@ body: signature
 });
 const data = await res.json();
 if(!data.ok) throw new Error(data.error || "record-failed");
-recordedSignature = signature; recordedOrderId = data.orderId;
+recordedSignature = signature; recordedOrderId = data.orderId; lastManual = !!data.manual;
 return data.orderId;
 }
 function validate(){
@@ -452,6 +516,10 @@ if(d < today) errs.push("日期已過去，請重新選擇");
 else if(pastCutoff($("f-date").value)) errs.push(CUTOFF_MSG);
 }
 if(!$("f-time").value) errs.push("請選時間");
+if(state.mode==="delivery" && ORDER_API_URL && $("f-place").value.trim()){
+if(slotSig !== currentSig()) errs.push("請先按「查詢可送時段」");
+else if(slots && !slots.includes($("f-time").value)) errs.push("請點選可送時段");
+}
 if(deliveryTooEarly($("f-time").value)) errs.push("外送時間從 10:00 開始，請改選 10:00 之後的時間");
 if(state.mode==="delivery" &&!$("f-place").value.trim()) errs.push("請填外送地點");
 if(!$("f-contact").value.trim()) errs.push("請填聯絡人");
@@ -516,7 +584,7 @@ return;
 }
 if(orderId){
 /* FB／網站客人：訂單已記錄，直接顯示成功，不用複製貼上 */
-$("success").innerHTML = `<b>訂單已送出${orderId? "，訂單編號 "+orderId: ""}</b><br>店家確認後會以電話或訊息與您聯絡，請留意來電。<br>${$("f-date").value} ${$("f-time").value} ${state.mode==="delivery"? "外送至 "+$("f-place").value.trim(): "到店自取"}，總計 ${money(calc().total)}。`;
+$("success").innerHTML = `<b>訂單已送出${orderId? "，訂單編號 "+orderId: ""}</b><br>店家確認後會以電話或訊息與您聯絡，請留意來電。${lastManual? "<br><b>配送時間尚待店家人工確認。</b>": ""}<br>${$("f-date").value} ${$("f-time").value} ${state.mode==="delivery"? "外送至 "+$("f-place").value.trim(): "到店自取"}，總計 ${money(calc().total)}。`;
 $("success").style.display = "block";
 $("success").scrollIntoView({behavior:"smooth", block:"center"});
 $("submit").disabled = true;
