@@ -131,7 +131,7 @@ export const MENU: MenuCategory[] = [
 // ───── 餐點照片 ─────
 // 只使用店家實拍照（不使用 AI 或示意圖）。沒有實拍的品項顯示佔位圖。
 // - 御食盒：各品項實拍；
-// - 飯糰：豬肉口味共用炙燒豚實拍、雞肉口味用照燒雞實拍；明太子厚蛋暫用示意圖（會標示），素食不放圖；
+// - 飯糰：豬肉口味共用炙燒豚實拍、雞肉口味用照燒雞實拍；辣味豚暫用炙燒豚圖，素食不放圖；
 // - 炒麵、飲品、素食：目前沒有實拍，不放圖。
 // 之後有各品項實拍照，直接在這裡對應品名即可。
 const BENTO_PHOTO: Record<string, string> = {
@@ -143,15 +143,14 @@ const BENTO_PHOTO: Record<string, string> = {
 
 const ONIGIRI_PHOTO: Record<string, string> = {
   "炙燒豚肉飯糰": "/menu/onigiri-aburi-pork.jpg",
-  "柚香豚肉飯糰": "/menu/onigiri-aburi-pork.jpg",
-  "辣味豚肉飯糰": "/menu/onigiri-aburi-pork.jpg",
+  "柚香豚肉飯糰": "/menu/onigiri-yuzu-pork.jpg",
+  "辣味豚肉飯糰": "/menu/onigiri-aburi-pork.jpg", // 沒有專屬照片，暫用同為豬肉的炙燒豚
+  "明太子厚蛋飯糰": "/menu/onigiri-mentaiko-tamago.jpg",
   "照燒雞飯糰": "/menu/onigiri-teriyaki-chicken.jpg",
-  // 沒有實拍：暫用舊的示意圖，畫面上會標「示意圖」。有實拍後請替換並從 ILLUSTRATION_PHOTOS 移除。
-  "明太子厚蛋飯糰": "/menu/onigiri-illustration.jpg",
 };
 
-/** 非實拍的示意圖，畫面上要標示「示意圖」 */
-export const ILLUSTRATION_PHOTOS = new Set(["/menu/onigiri-illustration.jpg"]);
+/** 非實拍的示意圖，畫面上要標示「示意圖」（目前沒有） */
+export const ILLUSTRATION_PHOTOS = new Set<string>();
 
 export function photoFor(categoryId: MenuCategory["id"], item: MenuItem): string | undefined {
   if (item.tags?.includes("vegan") || item.tags?.includes("veg-friendly")) return undefined;
