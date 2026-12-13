@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import ZoomImage from "@/components/ZoomImage";
 import Link from "next/link";
 import { ChevronRight, MessageCircle, Phone } from "lucide-react";
 import PageShell from "@/components/PageShell";
@@ -155,9 +155,12 @@ export default function Page() {
         <ul className="mt-4 grid gap-4 sm:grid-cols-2">
           {BENTOS.map((b) => (
             <li key={b.name} className="overflow-hidden rounded border border-brand/15 bg-paper">
-              <div className="relative aspect-[4/3] bg-oat">
-                <Image src={b.photo} alt={`${b.name}實拍`} fill sizes="(min-width: 640px) 24rem, 100vw" className="object-cover" />
-              </div>
+              <ZoomImage
+                src={b.photo}
+                alt={`${b.name}實拍`}
+                sizes="(min-width: 640px) 24rem, 100vw"
+                className="aspect-[4/3] bg-oat"
+              />
               <div className="p-4">
                 <h3 className="font-serif text-lg font-bold text-brand">{b.name}</h3>
                 <p className="mt-1 text-sm">{b.main}</p>

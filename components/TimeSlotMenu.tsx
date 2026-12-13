@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import ZoomImage from "@/components/ZoomImage";
 import Link from "next/link";
 import { Camera } from "lucide-react";
 import { MENU, SITE, SLOTS, TAGS, photoFor, ILLUSTRATION_PHOTOS, type SlotId, type MenuCategory } from "@/lib/data";
@@ -209,20 +209,18 @@ export default function TimeSlotMenu() {
                     className="flex flex-col overflow-hidden rounded border border-brand/10 bg-paper"
                   >
                     {photo ? (
-                      <div className="relative aspect-[4/3] bg-oat">
-                        <Image
-                          src={photo}
-                          alt={`${item.name}示意圖`}
-                          fill
-                          sizes="(min-width: 768px) 25vw, 50vw"
-                          className="object-cover"
-                        />
+                      <ZoomImage
+                        src={photo}
+                        alt={`${item.name}示意圖`}
+                        sizes="(min-width: 768px) 25vw, 50vw"
+                        className="aspect-[4/3] bg-oat"
+                      >
                         {ILLUSTRATION_PHOTOS.has(photo) && (
-                          <span className="absolute bottom-1.5 right-1.5 rounded bg-ink/70 px-1.5 py-0.5 text-[10px] text-white">
+                          <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded bg-ink/70 px-1.5 py-0.5 text-[10px] text-white">
                             示意圖
                           </span>
                         )}
-                      </div>
+                      </ZoomImage>
                     ) : (
                       /* 沒有照片的品項：4:3 佔位 */
                       <div

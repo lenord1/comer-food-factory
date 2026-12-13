@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import ZoomImage from "@/components/ZoomImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -254,16 +254,13 @@ export default async function DishPage({ params }: Props) {
           {/* 餐點示意照片（取自店家 DM）；素食品項沒有照片，顯示佔位 */}
           {dish.photo ? (
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded border border-brand/15 bg-oat md:aspect-square">
-                <Image
-                  src={dish.photo}
-                  alt={`${dish.name}示意圖`}
-                  fill
-                  priority
-                  sizes="(min-width: 768px) 20rem, 100vw"
-                  className="object-cover"
-                />
-              </div>
+              <ZoomImage
+                src={dish.photo}
+                alt={`${dish.name}示意圖`}
+                priority
+                sizes="(min-width: 768px) 20rem, 100vw"
+                className="aspect-[4/3] overflow-hidden rounded border border-brand/15 bg-oat md:aspect-square"
+              />
               <figcaption className="mt-1.5 text-xs text-ink-soft">
                 照片為同類餐點示意，實際以現場供應為準
               </figcaption>

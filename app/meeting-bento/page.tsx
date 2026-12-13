@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import ZoomImage from "@/components/ZoomImage";
 import Link from "next/link";
 import { ChevronDown, ChevronRight, Download, MessageCircle, Phone } from "lucide-react";
 import PageShell from "@/components/PageShell";
@@ -199,16 +199,14 @@ export default function MeetingBentoPage() {
                 ["/menu/bento-lemon-honey-pork.jpg", "檸檬蜜汁豚御食盒"],
                 ["/menu/bento-shichimi-chicken.jpg", "七味照燒雞御食盒"],
               ].map(([src, name], i) => (
-                <div key={src} className="relative aspect-[4/3] overflow-hidden rounded border border-brand/15 bg-oat">
-                  <Image
-                    src={src}
-                    alt={`${name}實拍`}
-                    fill
-                    priority={i === 0}
-                    sizes="(min-width: 768px) 11rem, 50vw"
-                    className="object-cover"
-                  />
-                </div>
+                <ZoomImage
+                  key={src}
+                  src={src}
+                  alt={`${name}實拍`}
+                  priority={i === 0}
+                  sizes="(min-width: 768px) 11rem, 50vw"
+                  className="aspect-[4/3] overflow-hidden rounded border border-brand/15 bg-oat"
+                />
               ))}
             </div>
             <figcaption className="mt-1.5 text-xs text-ink-soft">店內實拍，實際以現場供應為準</figcaption>
@@ -216,28 +214,23 @@ export default function MeetingBentoPage() {
         </div>
 
         <figure className="mt-8">
-          <div className="relative aspect-video overflow-hidden rounded border border-brand/15 bg-oat">
-            <Image
-              src="/photos/meeting-bento-box-lineup.jpg"
-              alt="摳門製研所會議餐盒出餐實拍：炙燒豬肉、台南越光米飯、玉子燒與當日蔬菜，盒蓋印有摳字印章"
-              fill
-              sizes="(min-width: 1152px) 72rem, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <ZoomImage
+            src="/photos/meeting-bento-box-lineup.jpg"
+            alt="摳門製研所會議餐盒出餐實拍：炙燒豬肉、台南越光米飯、玉子燒與當日蔬菜，盒蓋印有摳字印章"
+            sizes="(min-width: 1152px) 72rem, 100vw"
+            className="aspect-video overflow-hidden rounded border border-brand/15 bg-oat"
+          />
           <figcaption className="mt-1.5 text-xs text-ink-soft">會議餐盒出餐實拍，菜色以當日供應為準</figcaption>
         </figure>
 
         <figure className="mt-6">
-          <div className="relative aspect-[4/3] overflow-hidden rounded border border-brand/15 bg-oat sm:aspect-video">
-            <Image
-              src="/photos/kitchen-making-bento.jpg"
-              alt="摳門製研所雙連店內廚房，店員現場裝盒製作會議餐盒"
-              fill
-              sizes="(min-width: 1152px) 72rem, 100vw"
-              className="object-cover object-bottom"
-            />
-          </div>
+          <ZoomImage
+            src="/photos/kitchen-making-bento.jpg"
+            alt="摳門製研所雙連店內廚房，店員現場裝盒製作會議餐盒"
+            sizes="(min-width: 1152px) 72rem, 100vw"
+            className="aspect-[4/3] overflow-hidden rounded border border-brand/15 bg-oat sm:aspect-video"
+            imgClassName="object-cover object-bottom"
+          />
           <figcaption className="mt-1.5 text-xs text-ink-soft">店內現場製作會議餐盒</figcaption>
         </figure>
 
