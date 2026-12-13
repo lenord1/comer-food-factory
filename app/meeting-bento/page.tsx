@@ -228,6 +228,19 @@ export default function MeetingBentoPage() {
           <figcaption className="mt-1.5 text-xs text-ink-soft">會議餐盒出餐實拍，菜色以當日供應為準</figcaption>
         </figure>
 
+        <figure className="mt-6">
+          <div className="relative aspect-[4/3] overflow-hidden rounded border border-brand/15 bg-oat sm:aspect-video">
+            <Image
+              src="/photos/kitchen-making-bento.jpg"
+              alt="摳門製研所雙連店內廚房，店員現場裝盒製作會議餐盒"
+              fill
+              sizes="(min-width: 1152px) 72rem, 100vw"
+              className="object-cover object-bottom"
+            />
+          </div>
+          <figcaption className="mt-1.5 text-xs text-ink-soft">店內現場製作會議餐盒</figcaption>
+        </figure>
+
         <p className="mt-8 text-sm">
           第一次訂？看看 <Link href="/guide/taipei-meeting-bento" className="font-bold text-brand underline">會議餐盒怎麼選</Link>。
         </p>
