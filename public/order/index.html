@@ -86,7 +86,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 </header>
 
 <div class="notice">
-選好餐點與數量，總計會自動計算；按「送出訂單」後，<span id="how">請複製訂單內容，貼到我們的官方 LINE 傳送</span>，<b>店家回覆確認後才算訂購完成</b>。<br>
+選好餐點與數量，總計會自動計算；按「送出訂單」後，<span id="how">訂單會直接送到店家</span>，<b>店家回覆確認後才算訂購完成</b>。<br>
 外送<b>僅供商務餐盒</b>（御食餐盒，飲品可加購），<span class="pickup-text">三角御結與炒麵請到店自取。</span>外送需<b>前一天預約</b>（不接受當天外送），<b>外送時間 11:00 起、最低 $1,000</b>，達門檻免運：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5 公里以上滿 $2,500。
 </div>
 
@@ -472,6 +472,7 @@ liffReady = true;
 }catch(e){ /* 初始化失敗就走複製模式 */}
 }
 if(LIFF_ID) $("how").textContent = "訂單會直接傳回我們的 LINE";
+else if(ORDER_API_URL) $("how").textContent = "訂單會直接送到店家";
 initLiff();
 
 let sending = false;
