@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>員工後台｜摳門製研所</title>
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#faf6f0}
+iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}
+p{padding:40px 24px;text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+<p id="msg">網址不完整，請向店長索取員工專用網址。</p>
+<script>
+(function(){
+  /* 員工金鑰放在 # 後面，不寫在程式裡（這個 repo 是公開的），也不會送到網站伺服器 */
+  function load(){
+    var m = location.hash.match(/^#k=([0-9a-f]{16})$/);
+    if(!m) return;
+    var f = document.createElement("iframe");
+    f.title = "訂單管理";
+    f.src = "https://script.google.com/macros/s/AKfycbyerQD0IqfYOeX15cDnhxyCKYtOhH3VSXcfq9KwJGo2yEfOfk1EPd5OCknW7EHNHIxO/exec?staff=" + m[1];
+    document.body.replaceChildren(f);
+  }
+  addEventListener("hashchange", function(){ location.reload(); });
+  load();
+})();
+</script>
+</body>
+</html>
