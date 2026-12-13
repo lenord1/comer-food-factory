@@ -25,14 +25,22 @@ export default function SiteHeader() {
           <Link href="/#quick" className="hover:text-brand">外帶外送</Link>
           <Link href="/#store" className="hover:text-brand">門市交通</Link>
         </nav>
+        <div className="flex shrink-0 items-center gap-2">
+        <a
+          href="/order"
+          className="rounded border border-brand px-3 py-2 text-sm font-bold text-brand"
+        >
+          線上點餐
+        </a>
         <a
           href={SITE.lineUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="shrink-0 rounded bg-accent px-3 py-2 text-sm font-bold text-white hover:bg-accent-dark"
         >
-          LINE 點餐 / 會議團訂
+          LINE<span className="hidden sm:inline"> 點餐 / 會議團訂</span>
         </a>
+        </div>
       </div>
     </header>
   );

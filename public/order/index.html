@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>摳門製研所｜線上點餐</title>
+<link rel="canonical" href="https://www.comer.tw/order">
+<link rel="icon" href="/logo.jpg">
+<meta name="description" content="三角御結、日式炒麵、御食餐盒線上點餐，選好數量自動計算總計，送出後直接傳回 LINE 官方帳號。">
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{
+--red:#c62828; --blue:#174a7c; --brown:#7a3b12; --green:#256b3a;
+--ink:#2b2118; --muted:#7a6a5c; --line:#e8dccb; --card:#fffdf8; --bg:#fdf6ea;
+--line-green:#06c755;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+body{margin:0; font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+background:var(--bg); color:var(--ink); padding-bottom:136px}
+.wrap{max-width:640px; margin:0 auto; padding:14px 12px 8px}
+header{text-align:center; padding:10px 0 4px}
+header .logo{display:inline-flex; align-items:center; gap:10px}
+header .seal{width:52px;height:52px;border:3px solid var(--red);border-radius:50%;color:var(--red);
+font-size:30px;font-weight:900;display:flex;align-items:center;justify-content:center;background:#fff}
+header h1{margin:0;color:var(--red);font-size:30px;letter-spacing:2px}
+header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.notice{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+font-size:13.5px;line-height:1.65;margin:12px 0}
+.notice b{color:var(--red)}
+section{background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+padding:12px 14px;margin:12px 0}
+section h2{margin:0 0 4px;font-size:19px}
+section .hours{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+h2.blue{color:var(--blue)} h2.brown{color:var(--brown)} h2.green{color:var(--green)} h2.red{color:var(--red)}
+.row{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px dotted var(--line)}
+.row:first-of-type{border-top:0}
+.name{flex:1;font-size:16px;line-height:1.35}
+.name .price{display:block;font-size:13.5px;color:var(--muted);font-weight:700;margin-top:1px}
+.tag{font-size:11px;color:#fff;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.tag.spicy{background:#d84315}.tag.veg{background:#43a047}
+.qty{display:flex;align-items:center;gap:7px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);
+background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.qty button:active{background:#f3e7d3}
+.qty b{min-width:24px;text-align:center;font-size:16px}
+.qty b.on{color:var(--red)}
+section.pickup-only{opacity:.55}
+section.pickup-only .qty button{background:#eee;color:#999;cursor:not-allowed}
+.mode-note{font-size:12.5px;color:var(--red);font-weight:700;margin-top:2px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;
+background:#fff;font-size:16px;color:var(--ink);font-family:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:460px){.grid{grid-template-columns:1fr}}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.seg button{padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;
+font-size:16px;font-weight:700;cursor:pointer;color:var(--muted)}
+.seg button.on{border-color:var(--red);color:var(--red);background:#fdf0ec}
+.warn{display:none;background:#fff3e0;border:1px solid #ffcc80;color:#8d5a00;
+border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.6;margin-top:12px}
+.warn.show{display:block}
+.err{display:none;background:#fdecea;border:1px solid #f5c6c0;color:#8f1d14;
+border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.6;margin-top:12px}
+.err.show{display:block}
+#fallback{display:none;margin-top:12px}
+#fallback textarea{height:210px;font-size:14px;line-height:1.55}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,248,.97);
+border-top:1.5px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar-in{max-width:640px;margin:0 auto}
+.bar .line1{display:flex;justify-content:space-between;align-items:baseline}
+.bar .total{font-size:21px;font-weight:900}
+.bar .hint{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+#submit{width:100%;padding:14px;border:0;border-radius:12px;background:var(--line-green);
+color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+#submit:disabled{background:#b9c4bb;cursor:not-allowed}
+footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;padding:6px 0 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div style="text-align:left;font-size:14px"><a href="/" style="color:var(--muted)">‹ 回官網首頁</a></div>
+<div class="logo"><div class="seal">摳</div><h1>摳門製研所</h1></div>
+<p>三角御結 × 日式炒麵 × 御食餐盒</p>
+</header>
+
+<div class="notice">
+選好餐點與數量，總計會自動計算；按「送出訂單」後，<span id="how">請複製訂單內容，貼到我們的官方 LINE 傳送</span>，<b>店家回覆確認後才算訂購完成</b>。<br>
+外送<b>僅供商務餐盒</b>（御食餐盒，飲品可加購），三角御結與炒麵請到店自取。外送需<b>前一天預約</b>（不接受當天外送），<b>外送時間 11:00 起、最低 $1,000</b>，達門檻免運：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5 公里以上滿 $2,500。
+</div>
+
+<section>
+<h2>取餐方式</h2>
+<div class="seg">
+<button type="button" id="seg-delivery" class="on">外送（僅商務餐盒）</button>
+<button type="button" id="seg-pickup">到店自取</button>
+</div>
+<div class="mode-note" id="mode-note">外送僅供御食餐盒，飲品可加購；三角御結與日式炒麵請到店自取。</div>
+</section>
+
+<div id="menu"></div>
+
+<section>
+<h2>訂購資訊</h2>
+
+<div class="grid">
+<div><label id="date-label">外送日期</label><input type="date" id="f-date"></div>
+<div><label id="time-label">外送時間（11:00 起）</label><input type="time" id="f-time" min="11:00"></div>
+</div>
+
+<div id="place-wrap">
+<label>外送地點（公司名稱、地址、樓層）</label>
+<input id="f-place" placeholder="例如：○○公司，台北市中山區○○路 1 號 5 樓" autocomplete="street-address">
+</div>
+
+<div class="grid">
+<div><label>聯絡人</label><input id="f-contact" autocomplete="name"></div>
+<div><label>電話</label><input id="f-phone" inputmode="tel" autocomplete="tel" placeholder="09xx-xxx-xxx"></div>
+</div>
+
+<div class="grid">
+<div><label>是否需要收據／發票</label>
+<select id="f-receipt">
+<option>不需要</option><option>需要收據</option><option>需要發票</option>
+</select></div>
+<div><label>是否需要餐具</label>
+<select id="f-utensils">
+<option>需要</option><option>不需要</option>
+</select></div>
+</div>
+
+<div id="invoice-wrap" style="display:none">
+<label>發票抬頭／統一編號</label>
+<input id="f-invoice" placeholder="例如：○○股份有限公司／12345678">
+</div>
+
+<label>備註（選填）</label>
+<input id="f-note" placeholder="例如：素食請分開裝、到樓下請打電話">
+
+<div class="warn" id="warn"></div>
+<div class="err" id="err"></div>
+
+<div id="success" style="display:none;background:#e8f7ee;border:1.5px solid #06c755;border-radius:12px;padding:14px;margin-top:12px;line-height:1.7"></div>
+<div id="fallback">
+<label>訂單內容（請複製後貼回 LINE 傳送）</label>
+<textarea id="fallback-text" readonly></textarea>
+<button type="button" id="copy-btn" style="width:100%;margin-top:8px;padding:12px;border:0;border-radius:10px;background:var(--red);color:#fff;font-size:15px;font-weight:700;cursor:pointer">複製訂單</button>
+<a href="https://lin.ee/xAdQuww" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px;padding:12px;border-radius:10px;background:var(--line-green);color:#fff;font-weight:700;text-decoration:none">開啟官方 LINE 貼上傳送</a>
+<div style="font-size:13px;color:var(--red);font-weight:700;margin-top:6px;text-align:center">訂單尚未送出：請複製後到 LINE 貼上傳送。</div>
+</div>
+</section>
+
+<footer>
+台北市大同區雙連街 55 號（雙連站 2 號出口步行約 4 分鐘）<br>
+訂購電話 02-2799-0735｜週一至週五營業，週六、日公休
+</footer>
+</div>
+
+<div class="bar">
+<div class="bar-in">
+<div class="line1"><span id="count">尚未選餐</span><span class="total" id="total">$0</span></div>
+<div class="hint" id="hint"></div>
+<button id="submit" disabled>送出訂單</button>
+</div>
+</div>
+
+<script>
+/* ============================================================
+設定區：上線前改這兩行
+1) LIFF_ID：到 LINE Developers 建立 LIFF App 後貼進來，
+   例如：const LIFF_ID = "1234567890-AbCdEfGh";
+2) ORDER_API_URL：訂單記錄後台（Google Apps Script）部署後的網址，
+   填了之後每筆訂單會先寫入試算表並回傳訂單編號，FB／網站客人也能直接下單。
+兩者都留空時，頁面以「複製訂單貼回 LINE」模式運作（可先測試）。
+============================================================ */
+const LIFF_ID = "";
+const ORDER_API_URL = "";
+
+const MENU = [
+{ title:"三角御結", cls:"blue", hours:"供應：08:10–10:30、14:00–17:00（最晚至 16:30）", window:[[8*60+10,10*60+30],[14*60,16*60+30]], items:[
+["炙燒豚肉飯糰",70],["柚香豚肉飯糰",70],["明太子厚蛋飯糰",70],
+["照燒雞飯糰",70],["辣味豚肉飯糰",70,"spicy"],["日式烤素排飯糰",70,"veg"]]},
+{ title:"日式炒麵", cls:"brown", hours:"供應：11:40–14:00", window:[[11*60+40,14*60]], items:[
+["柚香炙燒豚肉炒麵",130],["味噌奶油明太子豚肉炒麵",130],
+["加購：炙燒起司",20],["加購：加豬肉",30]]},
+{ title:"御食餐盒", cls:"green", hours:"供應：11:40–14:00｜均一價 $150，可開收據／發票", window:[[11*60+40,14*60]], items:[
+["柚香炙燒豚御食盒",150],["味噌照燒雞御食盒",150],["檸檬蜜汁豚御食盒",150],
+["七味照燒雞御食盒",150,"spicy"],["日式烤素排御食盒",150,"veg"]]},
+{ title:"飲品", cls:"red", hours:"桂花烏龍（無糖）／復刻紅茶", window:[[8*60+10,17*60]], items:[
+["桂花烏龍（無糖）",40],["復刻紅茶",30]]}
+];
+
+const state = { q:{}, mode:"delivery"};
+const $ = id => document.getElementById(id);
+const money = n => "$" + n.toLocaleString("zh-TW");
+
+/* ---------- 畫菜單 ---------- */
+$("menu").innerHTML = MENU.map(sec => `
+<section data-sec="${sec.title}">
+<h2 class="${sec.cls}">${sec.title}</h2>
+<div class="hours">${sec.hours}</div>
+${sec.items.map(([name,price,tag]) => `
+<div class="row">
+<div class="name">${name}${tag==="spicy"?'<span class="tag spicy">辣</span>':tag==="veg"?'<span class="tag veg">素</span>':""}<span class="price">${money(price)}</span></div>
+<div class="qty">
+<button type="button" data-dec="${name}" aria-label="減少 ${name}">−</button>
+<b data-q="${name}">0</b>
+<button type="button" data-inc="${name}" aria-label="增加 ${name}">+</button>
+</div>
+</div>`).join("")}
+</section>`).join("");
+
+document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { state.q[b.dataset.inc] = (state.q[b.dataset.inc]||0)+1; update();});
+document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { state.q[b.dataset.dec] = Math.max(0,(state.q[b.dataset.dec]||0)-1); update();});
+
+/* ---------- 取餐方式 ---------- */
+/* 外送僅供商務餐盒（御食餐盒），飲品可加購；御結與炒麵僅到店自取 */
+const DELIVERY_SECTIONS = ["御食餐盒","飲品"];
+function applyModeToMenu(){
+document.querySelectorAll("[data-sec]").forEach(secEl => {
+const allowed = state.mode!=="delivery" || DELIVERY_SECTIONS.includes(secEl.dataset.sec);
+secEl.classList.toggle("pickup-only", !allowed);
+secEl.querySelectorAll(".qty button").forEach(b => b.disabled = !allowed);
+});
+$("mode-note").textContent = state.mode==="delivery"
+? "外送僅供御食餐盒，飲品可加購；三角御結與日式炒麵請到店自取。"
+: "到店自取：全品項皆可預訂，台北市大同區雙連街 55 號。";
+}
+function setMode(m){
+state.mode = m;
+if(m==="delivery"){
+/* 切到外送時，清掉外送不供應的已選品項，避免送出無效訂單 */
+let cleared = false;
+MENU.forEach(sec => {
+if(!DELIVERY_SECTIONS.includes(sec.title))
+sec.items.forEach(([name]) => { if(state.q[name]){ state.q[name]=0; cleared=true; }});
+});
+if(cleared) state.clearedNotice = "已移除外送不供應的品項（三角御結／日式炒麵僅到店自取）。";
+}
+applyModeToMenu();
+$("seg-delivery").classList.toggle("on", m==="delivery");
+$("seg-pickup").classList.toggle("on", m==="pickup");
+$("place-wrap").style.display = m==="delivery"? "": "none";
+$("date-label").textContent = m==="delivery"? "外送日期": "取餐日期";
+$("time-label").textContent = m==="delivery"? "外送時間（11:00 起）": "取餐時間";
+$("f-time").min = m==="delivery"? "11:00": "";
+update();
+}
+$("seg-delivery").onclick = () => setMode("delivery");
+$("seg-pickup").onclick = () => setMode("pickup");
+$("f-receipt").onchange = () => { $("invoice-wrap").style.display = $("f-receipt").value==="需要發票"? "": "none";};
+["f-date","f-time","f-place","f-contact","f-phone","f-receipt","f-utensils","f-invoice","f-note"].forEach(id => $(id).addEventListener("input", update));
+
+/* ---------- 計算與提示 ---------- */
+function calc(){
+let total=0, count=0; const lines=[];
+MENU.forEach(sec => sec.items.forEach(([name,price]) => {
+const n = state.q[name]||0;
+if(n){ total += n*price; count += n; lines.push(`${name} x${n}　${money(n*price)}`);}
+}));
+return { total, count, lines};
+}
+function thresholdHint(t){
+if(state.mode==="pickup") return "到店自取：台北市大同區雙連街 55 號";
+if(t>=2500) return "已達 $2,500：5 公里以上也可外送，免運費";
+if(t>=2000) return "已達 $2,000：3–5 公里可外送，免運費";
+if(t>=1500) return "已達 $1,500：1–3 公里可外送，免運費";
+if(t>=1000) return "已達 $1,000：1 公里內可外送，免運費";
+return t? `還差 ${money(1000-t)} 達外送最低門檻 $1,000，未達門檻無法送出（可加購餐點湊額，或改到店自取）`
+: "外送門檻：1km內 $1,000｜1–3km $1,500｜3–5km $2,000｜5km以上 $2,500";
+}
+const DELIVERY_START = 11*60; /* 外送時間 11:00 起 */
+function deliveryTooEarly(time){
+if(state.mode!=="delivery" || !time) return false;
+const [h,m] = time.split(":").map(Number);
+return h*60+m < DELIVERY_START;
+}
+function warnings(){
+const w = [];
+const date = $("f-date").value, time = $("f-time").value;
+if(date){
+const d = new Date(date+"T00:00:00"), today = new Date(); today.setHours(0,0,0,0);
+if(d.getDay()===0 || d.getDay()===6) w.push("週六、日公休，請改選週一至週五。");
+if(state.mode==="delivery" && d.getTime()===today.getTime())
+w.push("外送需前一天預約，不接受當天外送；如需今天用餐，請改到店自取或來電 02-2799-0735 詢問。");
+if(d < today) w.push("日期已過去，請重新選擇。");
+if(time && d.getTime()===today.getTime()){
+const [h,m] = time.split(":").map(Number);
+const now = new Date();
+if(h*60+m <= now.getHours()*60+now.getMinutes())
+w.push("所選時間已經過去，請改選稍晚的時間或來電 02-2799-0735 確認。");
+}
+}
+if(deliveryTooEarly(time))
+w.push("外送時間從 11:00 開始，請改選 11:00 之後的時間。");
+if(time){
+const [h,m] = time.split(":").map(Number), mins = h*60+m;
+MENU.forEach(sec => {
+const picked = sec.items.some(([name]) => (state.q[name]||0)>0);
+const inWindow = sec.window.some(([a,b]) => mins>=(state.mode==="delivery" && (sec.title==="日式炒麵" || sec.title==="御食餐盒")? DELIVERY_START: a) && mins<=b);
+if(picked &&!inWindow) w.push(`「${sec.title}」不在所選時間供應（${sec.hours.replace("供應：","")}），店家確認時可能需要調整。`);
+});
+}
+const yakisoba = (state.q["柚香炙燒豚肉炒麵"]||0) + (state.q["味噌奶油明太子豚肉炒麵"]||0);
+const addons = (state.q["加購：炙燒起司"]||0) + (state.q["加購：加豬肉"]||0);
+if(addons &&!yakisoba) w.push("已選加購配料但沒有選炒麵，請確認。");
+return w;
+}
+/* 送出前才檢查的提醒（選餐過程中不跳警告嚇客人） */
+function submitWarnings(){
+/* 外送未達 $1,000 最低門檻不在這裡提醒，改由 update()/validate() 直接擋下 */
+return warnings();
+}
+function belowDeliveryMinimum(total){
+return state.mode==="delivery" && total>0 && total<1000;
+}
+let warnConfirmedFor = "";
+function update(){
+warnConfirmedFor = "";
+$("fallback").style.display = "none";
+$("copy-btn").textContent = "複製訂單";
+if($("submit").textContent.startsWith("我了解")) $("submit").textContent = "送出訂單";
+document.querySelectorAll("[data-q]").forEach(el => {
+const n = state.q[el.dataset.q]||0;
+el.textContent = n; el.classList.toggle("on", n>0);
+});
+const c = calc();
+$("count").textContent = c.count? `共 ${c.count} 項`: "尚未選餐";
+$("total").textContent = money(c.total);
+$("hint").textContent = thresholdHint(c.total);
+if(belowDeliveryMinimum(c.total)){
+$("submit").disabled = true;
+$("submit").textContent = `還差 ${money(1000-c.total)} 達外送門檻`;
+}else{
+$("submit").disabled = c.count===0;
+if($("submit").textContent.startsWith("還差")) $("submit").textContent = "送出訂單";
+}
+const w = warnings();
+if(state.clearedNotice){ w.unshift(state.clearedNotice); state.clearedNotice=""; }
+$("warn").textContent = w.join(" ");
+$("warn").classList.toggle("show", w.length>0);
+}
+
+/* ---------- 訂單文字（沿用店家原本的格式） ---------- */
+function orderText(orderId){
+const c = calc();
+const receipt = $("f-receipt").value, invoice = $("f-invoice").value.trim();
+const lines = [];
+if(orderId) lines.push(`訂單編號：${orderId}`);
+lines.push(`${state.mode==="delivery"?"外送":"自取"}時間：${$("f-date").value} ${$("f-time").value}`);
+if(state.mode==="delivery") lines.push(`外送地點：${$("f-place").value.trim()}`);
+lines.push(
+"餐點內容：",
+...c.lines,
+`聯絡人/電話：${$("f-contact").value.trim()} / ${$("f-phone").value.trim()}`,
+`是否需要收據：${receipt}${receipt==="需要發票" && invoice? "（"+invoice+"）": ""}`,
+`是否需要餐具：${$("f-utensils").value}`,
+`總計：${money(c.total)}（共 ${c.count} 項）`
+);
+const note = $("f-note").value.trim();
+if(note) lines.push(`備註：${note}`);
+return lines.join("\n");
+}
+function orderPayload(){
+const c = calc();
+const items = [];
+MENU.forEach(sec => sec.items.forEach(([name,price]) => {
+const n = state.q[name]||0;
+if(n) items.push({name, price, qty:n, subtotal:n*price});
+}));
+const from = new URLSearchParams(location.search).get("from");
+return {
+source: (typeof liff!=="undefined" && liffReady && liff.isInClient())? "LINE": (from || "web"),
+mode: state.mode,
+date: $("f-date").value, time: $("f-time").value,
+place: state.mode==="delivery"? $("f-place").value.trim(): "",
+contact: $("f-contact").value.trim(), phone: $("f-phone").value.trim(),
+receipt: $("f-receipt").value, invoice: $("f-invoice").value.trim(),
+utensils: $("f-utensils").value, note: $("f-note").value.trim(),
+items, count: c.count, total: c.total
+};
+}
+let recordedSignature = null, recordedOrderId = null;
+async function recordOrder(){
+if(!ORDER_API_URL) return null;
+const payload = orderPayload();
+const signature = JSON.stringify(payload);
+/* 同一筆訂單重按（例如複製模式重新產生）不要在試算表重複記錄 */
+if(recordedOrderId && signature === recordedSignature) return recordedOrderId;
+/* 用 text/plain 送 JSON，避免瀏覽器先送 CORS 預檢把 Apps Script 擋下 */
+const res = await fetch(ORDER_API_URL, {
+method:"POST",
+headers:{"Content-Type":"text/plain;charset=utf-8"},
+body: signature
+});
+const data = await res.json();
+if(!data.ok) throw new Error(data.error || "record-failed");
+recordedSignature = signature; recordedOrderId = data.orderId;
+return data.orderId;
+}
+function validate(){
+const errs = [];
+const total = calc().total;
+if(state.mode==="delivery"){
+const bad = [];
+MENU.forEach(sec => { if(!DELIVERY_SECTIONS.includes(sec.title))
+sec.items.forEach(([name]) => { if(state.q[name]) bad.push(name); });});
+if(bad.length) errs.push("外送僅供商務餐盒，以下品項請改到店自取：" + bad.join("、"));
+}
+if(belowDeliveryMinimum(total))
+errs.push(`外送最低門檻 $1,000，目前 ${money(total)}，還差 ${money(1000-total)}，請加購餐點或改到店自取`);
+if(!$("f-date").value) errs.push("請選日期");
+else{
+const d = new Date($("f-date").value+"T00:00:00"), today = new Date(); today.setHours(0,0,0,0);
+if(d.getDay()===0 || d.getDay()===6) errs.push("週六、日公休，請改選週一至週五");
+if(d < today) errs.push("日期已過去，請重新選擇");
+else if(state.mode==="delivery" && d.getTime()===today.getTime()) errs.push("外送需前一天預約，請改選日期或改到店自取");
+}
+if(!$("f-time").value) errs.push("請選時間");
+if(deliveryTooEarly($("f-time").value)) errs.push("外送時間從 11:00 開始，請改選 11:00 之後的時間");
+if(state.mode==="delivery" &&!$("f-place").value.trim()) errs.push("請填外送地點");
+if(!$("f-contact").value.trim()) errs.push("請填聯絡人");
+const phone = $("f-phone").value.replace(/[\s-]/g,"");
+if(!/^0\d{8,9}$/.test(phone)) errs.push("電話格式看起來不正確，請再確認");
+if($("f-receipt").value==="需要發票" &&!$("f-invoice").value.trim()) errs.push("需要發票請填抬頭／統編");
+return errs;
+}
+
+/* ---------- LIFF ---------- */
+let liffReady = false;
+async function initLiff(){
+if(!LIFF_ID || typeof liff === "undefined") return;
+try{
+await liff.init({ liffId: LIFF_ID});
+liffReady = true;
+}catch(e){ /* 初始化失敗就走複製模式 */}
+}
+if(LIFF_ID) $("how").textContent = "訂單會直接傳回我們的 LINE";
+initLiff();
+
+let sending = false;
+$("submit").onclick = async () => {
+const errs = validate();
+$("err").textContent = errs.join("；");
+$("err").classList.toggle("show", errs.length>0);
+if(errs.length){ $("err").scrollIntoView({behavior:"smooth", block:"center"}); return;}
+/* 有提醒事項（週末、當天外送、非供應時段等）時，
+   先讓客人看清楚、再按一次才真的送出，避免無效訂單進聊天室 */
+const sw = submitWarnings();
+if(sw.length && warnConfirmedFor !== sw.join("|")){
+warnConfirmedFor = sw.join("|");
+$("warn").textContent = sw.join(" ");
+$("warn").classList.add("show");
+$("submit").textContent = "我了解，仍要送出";
+$("warn").scrollIntoView({behavior:"smooth", block:"center"});
+return;
+}
+if(sending) return;
+sending = true; $("submit").disabled = true; $("submit").textContent = "傳送中…";
+
+let orderId = null;
+try{
+orderId = await recordOrder();
+}catch(e){
+sending = false; $("submit").disabled = false; $("submit").textContent = "送出訂單";
+$("err").textContent = "訂單記錄失敗，請再按一次送出；若持續失敗，請改用 LINE 或來電 02-2799-0735 訂餐。";
+$("err").classList.add("show");
+$("err").scrollIntoView({behavior:"smooth", block:"center"});
+return;
+}
+const text = orderText(orderId);
+try{
+if(liffReady && liff.isInClient()){
+await liff.sendMessages([{ type:"text", text}]);
+$("submit").textContent = "已送出，請等店家回覆確認";
+setTimeout(() => liff.closeWindow(), 1200);
+return;
+}
+if(orderId){
+/* FB／網站客人：訂單已記錄，直接顯示成功，不用複製貼上 */
+$("success").innerHTML = `<b>訂單已送出${orderId? "，訂單編號 "+orderId: ""}</b><br>店家確認後會以電話或訊息與您聯絡，請留意來電。<br>${$("f-date").value} ${$("f-time").value} ${state.mode==="delivery"? "外送至 "+$("f-place").value.trim(): "到店自取"}，總計 ${money(calc().total)}。`;
+$("success").style.display = "block";
+$("success").scrollIntoView({behavior:"smooth", block:"center"});
+$("submit").disabled = true;
+$("submit").textContent = "已送出，請等店家確認";
+return;
+}
+throw new Error("not-in-liff");
+}catch(e){
+// 不在 LINE 內、未設定 LIFF ID 或客人未授權傳訊時，改用複製貼上
+$("fallback-text").value = text;
+$("fallback").style.display = "block";
+$("fallback").scrollIntoView({behavior:"smooth"});
+$("submit").disabled = false;
+$("submit").textContent = "重新產生訂單（複製模式）";
+}finally{
+sending = false;
+}
+};
+$("copy-btn").onclick = async () => {
+const ta = $("fallback-text");
+try{ await navigator.clipboard.writeText(ta.value); $("copy-btn").textContent = "已複製，貼回 LINE 傳送即可";}
+catch(e){ ta.focus(); ta.select(); $("copy-btn").textContent = "請長按上方文字複製";}
+};
+
+/* 日期欄位不讓選過去的日期（用本地日期，避免時區差一天） */
+const _now = new Date();
+$("f-date").min = `${_now.getFullYear()}-${String(_now.getMonth()+1).padStart(2,"0")}-${String(_now.getDate()).padStart(2,"0")}`;
+
+applyModeToMenu();
+update();
+</script>
+</body>
+</html>
