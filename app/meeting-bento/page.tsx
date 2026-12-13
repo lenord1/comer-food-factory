@@ -5,7 +5,7 @@ import { ChevronDown, ChevronRight, Download, MessageCircle, Phone } from "lucid
 import PageShell from "@/components/PageShell";
 import JsonLd from "@/components/JsonLd";
 import DeliveryTiers from "@/components/DeliveryTiers";
-import { DELIVERY_RULE_SHORT, DELIVERY_MINIMUM, FAQ, SITE, SLOTS } from "@/lib/data";
+import { DELIVERY_RULE_SHORT, DELIVERY_TIERS, FAQ, SITE, SLOTS } from "@/lib/data";
 import { DISHES, DRINK_PAIRINGS } from "@/lib/dishes";
 
 const PATH = "/meeting-bento";
@@ -33,8 +33,18 @@ const BENTOS = DISHES.filter((d) => d.category === "bento");
 const PRICE = BENTOS[0]?.price ?? 150;
 const NOON = SLOTS.find((s) => s.id === "noon");
 
-/** 只訂餐盒時，各人數的金額 */
-const EXAMPLES = [7, 10, 14, 17].map((n) => ({ n, total: n * PRICE }));
+/** 門檻對應的可外送範圍說明（順序同 DELIVERY_TIERS） */
+const REACH_LABEL = ["1 公里內", "3 公里內", "5 公里內", "5 公里以上（北投區除外）", "含北投區"];
+
+/** 只訂餐盒時，各人數的金額與可外送距離（依外送門檻計算） */
+const EXAMPLES = [7, 10, 14, 17].map((n) => {
+  const total = n * PRICE;
+  let reach = "未達外送門檻";
+  DELIVERY_TIERS.forEach((t, i) => {
+    if (total >= t.minimum) reach = REACH_LABEL[i] ?? t.range;
+  });
+  return { n, total, reach };
+});
 
 const STEPS = [
   { title: "前一天 21:00 前用 LINE 告知", body: "日期、送達時間、地址、人數與葷素數量（蛋奶素請註明）。外送不接受當天預約。" },
@@ -50,7 +60,7 @@ const MEETING_FAQ = [
   },
   {
     q: "會議餐盒最少要訂幾個才能外送？",
-    a: `外送滿 $1,000 即可。只訂 $${PRICE} 餐盒的話，7 個（$${(7 * PRICE).toLocaleString("en-US")}）即可外送，免運費。`,
+    a: `外送以訂購金額計算門檻。只訂 $${PRICE} 餐盒的話，1 公里內約 7 個（$${(7 * PRICE).toLocaleString("en-US")}）即可外送；距離越遠門檻越高，5 公里以上需滿 $2,500，北投區需滿 $3,000；達門檻免運費。`,
   },
   ...FAQ,
 ];
@@ -109,7 +119,7 @@ export default function MeetingBentoPage() {
     { label: "預約", value: DELIVERY_RULE_SHORT },
     {
       label: "外送門檻",
-      value: `滿 $${DELIVERY_MINIMUM.toLocaleString("en-US")} 免運費`,
+      value: DELIVERY_TIERS.map((t) => `${t.range}滿 $${t.minimum.toLocaleString("en-US")}`).join("、"),
     },
     { label: "食材", value: "台南越光米、西班牙豬肉、蔬菜每日新鮮配送，醬料自製" },
     { label: "報帳", value: "可開立收據" },
@@ -138,7 +148,7 @@ export default function MeetingBentoPage() {
             </h1>
             <p className="mt-3 leading-relaxed">
               摳門製研所的會議便當（會議餐盒）5 款均一價 ${PRICE}，是主菜配台南越光米飯的日式餐盒，不是麵包點心盒；含 1 款蛋奶素（鍋邊素），可開立收據。店在雙連捷運站 2
-              號出口步行約 4 分鐘、馬偕紀念醫院旁。外送需前一天 21:00 前預約，外送滿 $1,000 免運費。
+              號出口步行約 4 分鐘、馬偕紀念醫院旁。外送需前一天 21:00 前預約，1 公里內滿 $1,000 即可外送，達門檻免運費。
             </p>
 
             <section aria-labelledby="quick" className="mt-5 rounded border border-brand/30 bg-white/70 p-5">
@@ -255,11 +265,12 @@ export default function MeetingBentoPage() {
             <div className={card}>
               <h3 className="font-serif text-lg font-bold text-brand">只訂餐盒時的參考</h3>
               <table className="mt-3 w-full text-sm">
-                <caption className="sr-only">人數與金額</caption>
+                <caption className="sr-only">人數、金額與可外送距離</caption>
                 <thead>
                   <tr className="border-b border-brand/15 text-left text-ink-soft">
                     <th scope="col" className="py-2 font-medium">人數</th>
                     <th scope="col" className="py-2 text-right font-medium">金額</th>
+                    <th scope="col" className="py-2 text-right font-medium">可外送距離</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -269,6 +280,7 @@ export default function MeetingBentoPage() {
                       <td className="py-2 text-right font-num font-bold tabular-nums text-accent">
                         ${e.total.toLocaleString("en-US")}
                       </td>
+                      <td className="py-2 text-right">{e.reach}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
-import { DELIVERY_RULE_SHORT, DELIVERY_MINIMUM, MENU, SITE } from "@/lib/data";
+import { DELIVERY_RULE_SHORT, DELIVERY_TIERS, MENU, SITE } from "@/lib/data";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.siteUrl),
@@ -123,7 +123,7 @@ const jsonLd = {
     {
       "@type": "PropertyValue",
       name: "delivery",
-      value: `${DELIVERY_RULE_SHORT}外送滿 $${DELIVERY_MINIMUM}`,
+      value: `${DELIVERY_RULE_SHORT}滿額外送：${DELIVERY_TIERS.map((t) => `${t.range}滿 $${t.minimum}`).join("、")}`,
     },
     { "@type": "PropertyValue", name: "nearbyLandmark", value: "馬偕紀念醫院" },
   ],

@@ -87,7 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 
 <div class="notice">
 選好餐點與數量，總計會自動計算；按「送出訂單」後，<span id="how">訂單會直接送到店家</span>，<b>店家回覆確認後才算訂購完成</b>。<br>
-外送<b>僅供商務餐盒</b>（御食餐盒，飲品可加購），<span class="pickup-text">三角御結與炒麵請到店自取。</span>外送需<b>前一天 21:00 前預約</b>（不接受當天外送），<b>外送時間 10:00 起、最低 $1,000</b>，達門檻免運費。
+外送<b>僅供商務餐盒</b>（御食餐盒，飲品可加購），<span class="pickup-text">三角御結與炒麵請到店自取。</span>外送需<b>前一天 21:00 前預約</b>（不接受當天外送），<b>外送時間 10:00 起、最低 $1,000</b>，依距離達門檻免運：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5 公里以上滿 $2,500、北投區滿 $3,000。
 </div>
 
 <section>
@@ -113,8 +113,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 </div>
 
 <div id="place-wrap">
-<label>外送地點（公司名稱、地址、樓層）</label>
-<input id="f-place" placeholder="例如：○○公司，台北市中山區○○路 1 號 5 樓" autocomplete="street-address">
+<label>外送地址（含樓層，公司名稱請寫在備註）</label>
+<input id="f-place" placeholder="例如：台北市中山區○○路 1 號 5 樓" autocomplete="street-address">
 </div>
 
 <div id="slot-wrap" style="margin:10px 0">
@@ -304,9 +304,11 @@ return { total, count, lines};
 }
 function thresholdHint(t){
 if(state.mode==="pickup") return "到店自取：台北市大同區雙連街 55 號";
-if(t>=1000) return "已達 $1,000，可外送，免運費";
-return t? `還差 ${money(1000-t)} 達外送最低門檻 $1,000，未達門檻無法送出${PICKUP_ENABLED? "（可加購餐點湊額，或改到店自取）": "（可加購餐點湊額）"}`
-: "外送滿 $1,000 免運費";
+const need = deliveryMin(), known = areaPlace && $("f-place").value.trim() === areaPlace && areaMeters !== null;
+const where = known? `此地址距摳門約 ${(areaMeters/1000).toFixed(1)} 公里，` : "";
+if(t>=need) return known || need===3000? `${where}已達外送門檻 ${money(need)}，免運費` : "金額依地址距離而定，請查詢可送時段確認門檻";
+return t? `${where}還差 ${money(need-t)} 達外送門檻 ${money(need)}${PICKUP_ENABLED? "（可加購餐點湊額，或改到店自取）": "（可加購餐點湊額）"}`
+: "外送門檻：1km內 $1,000｜1–3km $1,500｜3–5km $2,000｜5km以上 $2,500｜北投區 $3,000";
 }
 const DELIVERY_START = 10*60; /* 外送時間 10:00 起 */
 /* 前一天晚上 9 點（台北時間）截止，不接當天單 */
@@ -349,7 +351,7 @@ function submitWarnings(){
 return warnings();
 }
 function belowDeliveryMinimum(total){
-return state.mode==="delivery" && total>0 && total<1000;
+return state.mode==="delivery" && total>0 && total<deliveryMin();
 }
 let warnConfirmedFor = "";
 function update(){
@@ -370,7 +372,7 @@ $("total").textContent = money(c.total);
 $("hint").textContent = thresholdHint(c.total);
 if(belowDeliveryMinimum(c.total)){
 $("submit").disabled = true;
-$("submit").textContent = `還差 ${money(1000-c.total)} 達外送門檻`;
+$("submit").textContent = `還差 ${money(deliveryMin()-c.total)} 達外送門檻`;
 }else{
 $("submit").disabled = c.count===0;
 if($("submit").textContent.startsWith("還差")) $("submit").textContent = "送出訂單";
@@ -383,6 +385,12 @@ $("warn").classList.toggle("show", w.length>0);
 
 /* ---------- 訂單文字（沿用店家原本的格式） ---------- */
 /* ---------- 可送時段（後台依車程計算） ---------- */
+let areaPlace = "", areaMin = null, areaMeters = null;
+function deliveryMin(){
+const place = $("f-place").value.trim();
+if(/北投/.test(place)) return 3000;
+return place === areaPlace && areaMin? areaMin: 1000;
+}
 let slotSig = "", slots = null, lastManual = false; /* slots=null 代表需店家人工確認 */
 function boxCount(){
 return Object.keys(state.q).reduce((n,k) => n + (k.endsWith("御食盒")? (state.q[k]||0): 0), 0);
@@ -427,6 +435,7 @@ try{
 const res = await fetch(ORDER_API_URL, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
 body: JSON.stringify({ action:"slots", date, place, boxes }) });
 const data = await res.json();
+if(data.minimum !== undefined){ areaPlace = place; areaMin = data.minimum; areaMeters = data.meters; }
 if(data.ok){ slotSig = sig; slots = data.slots; }
 else if(data.manual){ slotSig = sig; slots = null; $("slot-msg").textContent = "目前無法自動確認車程。您仍可填時間送出，店家會再與您確認能否配送。"; }
 else { slotSig = ""; slots = null; $("slot-msg").textContent = data.error || "查詢失敗，請再試一次。"; }
@@ -435,7 +444,7 @@ slotSig = sig; slots = null; $("slot-msg").textContent = "查詢失敗。您仍�
 }
 $("slot-btn").disabled = false;
 if(sig !== currentSig()){ slotSig = sig; }
-refreshSlots();
+update();
 };
 
 function orderText(orderId){
@@ -444,7 +453,7 @@ const receipt = $("f-receipt").value;
 const lines = [];
 if(orderId) lines.push(`訂單編號：${orderId}`);
 lines.push(`${state.mode==="delivery"?"外送":"自取"}時間：${$("f-date").value} ${$("f-time").value}`);
-if(state.mode==="delivery") lines.push(`外送地點：${$("f-place").value.trim()}`);
+if(state.mode==="delivery") lines.push(`外送地址：${$("f-place").value.trim()}`);
 lines.push(
 "餐點內容：",
 ...c.lines,
@@ -504,7 +513,7 @@ sec.items.forEach(([name]) => { if(state.q[name]) bad.push(name); });});
 if(bad.length) errs.push("外送僅供商務餐盒，以下品項請改到店自取：" + bad.join("、"));
 }
 if(belowDeliveryMinimum(total))
-errs.push(`外送最低門檻 $1,000，目前 ${money(total)}，還差 ${money(1000-total)}，請加購餐點`);
+errs.push(`此地址外送需滿 ${money(deliveryMin())}，目前 ${money(total)}，還差 ${money(deliveryMin()-total)}，請加購餐點`);
 if(!$("f-date").value) errs.push("請選日期");
 else{
 const d = new Date($("f-date").value+"T00:00:00"), today = new Date(); today.setHours(0,0,0,0);
@@ -518,7 +527,7 @@ if(slotSig !== currentSig()) errs.push("請先按「查詢可送時段」");
 else if(slots && !slots.includes($("f-time").value)) errs.push("請點選可送時段");
 }
 if(deliveryTooEarly($("f-time").value)) errs.push("外送時間從 10:00 開始，請改選 10:00 之後的時間");
-if(state.mode==="delivery" &&!$("f-place").value.trim()) errs.push("請填外送地點");
+if(state.mode==="delivery" &&!$("f-place").value.trim()) errs.push("請填外送地址");
 if(!$("f-contact").value.trim()) errs.push("請填聯絡人");
 const phone = $("f-phone").value.replace(/[\s-]/g,"");
 if(!/^0\d{8,9}$/.test(phone)) errs.push("電話格式看起來不正確，請再確認");
@@ -581,7 +590,7 @@ return;
 }
 if(orderId){
 /* FB／網站客人：訂單已記錄，直接顯示成功，不用複製貼上 */
-$("success").innerHTML = `<b>訂單已送出${orderId? "，訂單編號 "+orderId: ""}</b><br>店家確認後會以電話或訊息與您聯絡，請留意來電。${lastManual? "<br><b>配送時間尚待店家人工確認。</b>": ""}<br>${$("f-date").value} ${$("f-time").value} ${state.mode==="delivery"? "外送至 "+$("f-place").value.trim(): "到店自取"}，總計 ${money(calc().total)}。`;
+$("success").innerHTML = `<b>訂單已送出${orderId? "，訂單編號 "+orderId: ""}</b><br>店家確認後會以電話或訊息與您聯絡，請留意來電。${lastManual? "<br><b>配送時間或距離尚待店家人工確認。</b>": ""}<br>${$("f-date").value} ${$("f-time").value} ${state.mode==="delivery"? "外送至 "+$("f-place").value.trim(): "到店自取"}，總計 ${money(calc().total)}。`;
 $("success").style.display = "block";
 $("success").scrollIntoView({behavior:"smooth", block:"center"});
 $("submit").disabled = true;
