@@ -154,7 +154,7 @@ export default function Home() {
             <div className="flex flex-col justify-center rounded border border-brand/15 bg-oat p-5">
               <p className="font-serif text-lg font-bold">要報價或轉給主管核准？</p>
               <p className="mt-1 text-sm text-ink-soft">
-                會議餐盒專頁整理了方案、外送門檻、預約流程與發票說明，可以直接轉寄連結。
+                會議餐盒專頁整理了方案、外送門檻、預約流程與收據說明，可以直接轉寄連結。
               </p>
               <Link
                 href="/meeting-bento"

@@ -8,7 +8,7 @@ import { DISHES, DISH_CATEGORIES, DRINK_PAIRINGS } from "@/lib/dishes";
 
 const title = "完整菜單｜三角御結、日式炒麵、御食餐盒｜摳門製研所 雙連街55號";
 const description =
-  "摳門製研所完整菜單：三角御結 $70、日式炒麵 $130、御食餐盒 $150 均一價。雙連街55號、馬偕醫院旁，會議餐盒可開立收據／發票，官方 LINE 預訂。";
+  "摳門製研所完整菜單：三角御結 $70、日式炒麵 $130、御食餐盒 $150 均一價。雙連街55號、馬偕醫院旁，會議餐盒可開立收據，官方 LINE 預訂。";
 
 export const metadata: Metadata = {
   title,

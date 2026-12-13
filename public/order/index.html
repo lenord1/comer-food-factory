@@ -42,8 +42,9 @@ h2.blue{color:var(--blue)} h2.brown{color:var(--brown)} h2.green{color:var(--gre
 .qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);
 background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
 .qty button:active{background:#f3e7d3}
-.qty b{min-width:24px;text-align:center;font-size:16px}
-.qty b.on{color:var(--red)}
+.qty input{width:56px;height:38px;padding:0;text-align:center;font-size:16px;font-weight:700;-moz-appearance:textfield;appearance:textfield}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.qty input.on{color:var(--red);border-color:var(--red)}
 section.pickup-only{opacity:.55}
 section.pickup-only .qty button{background:#eee;color:#999;cursor:not-allowed}
 .mode-note{font-size:12.5px;color:var(--red);font-weight:700;margin-top:2px}
@@ -122,19 +123,14 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 </div>
 
 <div class="grid">
-<div><label>是否需要收據／發票</label>
+<div><label>是否需要收據</label>
 <select id="f-receipt">
-<option>不需要</option><option>需要收據</option><option>需要發票</option>
+<option>不需要</option><option>需要收據</option>
 </select></div>
 <div><label>是否需要餐具</label>
 <select id="f-utensils">
 <option>需要</option><option>不需要</option>
 </select></div>
-</div>
-
-<div id="invoice-wrap" style="display:none">
-<label>發票抬頭／統一編號</label>
-<input id="f-invoice" placeholder="例如：○○股份有限公司／12345678">
 </div>
 
 <label>備註（選填）</label>
@@ -187,7 +183,7 @@ const MENU = [
 { title:"日式炒麵", cls:"brown", hours:"供應：11:40–14:00", window:[[11*60+40,14*60]], items:[
 ["柚香炙燒豚肉炒麵",130],["味噌奶油明太子豚肉炒麵",130],
 ["加購：炙燒起司",20],["加購：加豬肉",30]]},
-{ title:"御食餐盒", cls:"green", hours:"供應：11:40–14:00｜均一價 $150，可開收據／發票", window:[[11*60+40,14*60]], items:[
+{ title:"御食餐盒", cls:"green", hours:"供應：11:40–14:00｜均一價 $150，可開收據", window:[[11*60+40,14*60]], items:[
 ["柚香炙燒豚御食盒",150],["味噌照燒雞御食盒",150],["檸檬蜜汁豚御食盒",150],
 ["七味照燒雞御食盒",150,"spicy"],["日式烤素排御食盒",150,"veg"]]},
 { title:"飲品", cls:"red", hours:"桂花烏龍（無糖）／復刻紅茶", window:[[8*60+10,17*60]], items:[
@@ -208,7 +204,7 @@ ${sec.items.map(([name,price,tag]) => `
 <div class="name">${name}${tag==="spicy"?'<span class="tag spicy">辣</span>':tag==="veg"?'<span class="tag veg">素</span>':""}<span class="price">${money(price)}</span></div>
 <div class="qty">
 <button type="button" data-dec="${name}" aria-label="減少 ${name}">−</button>
-<b data-q="${name}">0</b>
+<input type="number" data-q="${name}" value="0" min="0" max="500" step="1" inputmode="numeric" aria-label="${name} 數量">
 <button type="button" data-inc="${name}" aria-label="增加 ${name}">+</button>
 </div>
 </div>`).join("")}
@@ -219,7 +215,7 @@ document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { state.q
 
 /* ---------- 記住客人資料（只存在客人自己的裝置） ---------- */
 const STORE = "comer-order-v1";
-const FIELDS = ["f-contact","f-phone","f-place","f-receipt","f-invoice","f-utensils"];
+const FIELDS = ["f-contact","f-phone","f-place","f-receipt","f-utensils"];
 function loadSaved(){ try{ return JSON.parse(localStorage.getItem(STORE)) || null; }catch(e){ return null; } }
 function saveCustomer(){
 const data = { mode: state.mode, fields: {}, q: {} };
@@ -244,6 +240,13 @@ applyModeToMenu(); update();
 }catch(e){ /* 讀不到就用頁面內建菜單 */ }
 }
 
+document.querySelectorAll("input[data-q]").forEach(el => {
+el.onfocus = () => el.select();
+el.oninput = () => { state.q[el.dataset.q] = Math.min(500, Math.max(0, Math.floor(Number(el.value)||0))); if(el.value !== "" && Number(el.value) !== state.q[el.dataset.q]) el.value = state.q[el.dataset.q]; update(); };
+el.onblur = () => { el.value = state.q[el.dataset.q]||0; };
+el.onkeydown = e => { if(e.key==="Enter") el.blur(); };
+});
+
 /* ---------- 取餐方式 ---------- */
 /* 外送僅供商務餐盒（御食餐盒），飲品可加購；御結與炒麵僅到店自取 */
 const DELIVERY_SECTIONS = ["御食餐盒","飲品"];
@@ -251,7 +254,7 @@ function applyModeToMenu(){
 document.querySelectorAll("[data-sec]").forEach(secEl => {
 const allowed = state.mode!=="delivery" || DELIVERY_SECTIONS.includes(secEl.dataset.sec);
 secEl.style.display = allowed? "": "none";
-secEl.querySelectorAll(".qty button").forEach(b => b.disabled = !allowed || soldOut.has(b.dataset.inc||b.dataset.dec));
+secEl.querySelectorAll(".qty button, .qty input").forEach(b => b.disabled = !allowed || soldOut.has(b.dataset.inc||b.dataset.dec));
 });
 $("mode-note").textContent = state.mode==="delivery"
 ? "外送僅供御食餐盒，飲品可加購；三角御結與日式炒麵請到店自取。"
@@ -279,8 +282,7 @@ update();
 }
 $("seg-delivery").onclick = () => setMode("delivery");
 $("seg-pickup").onclick = () => setMode("pickup");
-$("f-receipt").onchange = () => { $("invoice-wrap").style.display = $("f-receipt").value==="需要發票"? "": "none";};
-["f-date","f-time","f-place","f-contact","f-phone","f-receipt","f-utensils","f-invoice","f-note"].forEach(id => $(id).addEventListener("input", update));
+["f-date","f-time","f-place","f-contact","f-phone","f-receipt","f-utensils","f-note"].forEach(id => $(id).addEventListener("input", update));
 
 /* ---------- 計算與提示 ---------- */
 function calc(){
@@ -353,7 +355,9 @@ $("copy-btn").textContent = "複製訂單";
 if($("submit").textContent.startsWith("我了解")) $("submit").textContent = "送出訂單";
 document.querySelectorAll("[data-q]").forEach(el => {
 const n = state.q[el.dataset.q]||0;
-el.textContent = n; el.classList.toggle("on", n>0);
+/* 客人正在清空重打時不要把 0 塞回去 */
+if(el !== document.activeElement || el.value !== "") el.value = n;
+el.classList.toggle("on", n>0);
 });
 const c = calc();
 $("count").textContent = c.count? `共 ${c.count} 項`: "尚未選餐";
@@ -375,7 +379,7 @@ $("warn").classList.toggle("show", w.length>0);
 /* ---------- 訂單文字（沿用店家原本的格式） ---------- */
 function orderText(orderId){
 const c = calc();
-const receipt = $("f-receipt").value, invoice = $("f-invoice").value.trim();
+const receipt = $("f-receipt").value;
 const lines = [];
 if(orderId) lines.push(`訂單編號：${orderId}`);
 lines.push(`${state.mode==="delivery"?"外送":"自取"}時間：${$("f-date").value} ${$("f-time").value}`);
@@ -384,7 +388,7 @@ lines.push(
 "餐點內容：",
 ...c.lines,
 `聯絡人/電話：${$("f-contact").value.trim()} / ${$("f-phone").value.trim()}`,
-`是否需要收據：${receipt}${receipt==="需要發票" && invoice? "（"+invoice+"）": ""}`,
+`是否需要收據：${receipt}`,
 `是否需要餐具：${$("f-utensils").value}`,
 `總計：${money(c.total)}（共 ${c.count} 項）`
 );
@@ -406,7 +410,7 @@ mode: state.mode,
 date: $("f-date").value, time: $("f-time").value,
 place: state.mode==="delivery"? $("f-place").value.trim(): "",
 contact: $("f-contact").value.trim(), phone: $("f-phone").value.trim(),
-receipt: $("f-receipt").value, invoice: $("f-invoice").value.trim(),
+receipt: $("f-receipt").value,
 utensils: $("f-utensils").value, note: $("f-note").value.trim(),
 items, count: c.count, total: c.total
 };
@@ -453,7 +457,6 @@ if(state.mode==="delivery" &&!$("f-place").value.trim()) errs.push("請填外送
 if(!$("f-contact").value.trim()) errs.push("請填聯絡人");
 const phone = $("f-phone").value.replace(/[\s-]/g,"");
 if(!/^0\d{8,9}$/.test(phone)) errs.push("電話格式看起來不正確，請再確認");
-if($("f-receipt").value==="需要發票" &&!$("f-invoice").value.trim()) errs.push("需要發票請填抬頭／統編");
 return errs;
 }
 
@@ -544,7 +547,7 @@ $("f-date").min = `${_now.getFullYear()}-${String(_now.getMonth()+1).padStart(2,
 const saved = loadSaved();
 if(saved){
 FIELDS.forEach(id => { if(saved.fields && saved.fields[id]) $(id).value = saved.fields[id]; });
-$("f-receipt").onchange();
+if($("f-receipt").selectedIndex < 0) $("f-receipt").selectedIndex = 0;
 if(saved.q && Object.keys(saved.q).length) $("last-wrap").style.display = "block";
 }
 $("last-btn").onclick = () => {
@@ -560,7 +563,6 @@ update();
 $("forget").onclick = () => {
 try{ localStorage.removeItem(STORE); }catch(e){}
 FIELDS.forEach(id => { const el = $(id); el.value = el.tagName==="SELECT"? el.options[0].value : ""; });
-$("f-receipt").onchange();
 $("last-wrap").style.display = "none";
 update();
 };

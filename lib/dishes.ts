@@ -123,7 +123,7 @@ function build(seed: Seed): Dish {
 
   if (category === "bento") {
     seoTitle = `${name}｜$${price} 台北會議餐盒外送・雙連街55號馬偕醫院旁｜摳門製研所`;
-    seoDescription = `${name}均一價 $${price}，${timeLabel}供應。位於雙連街55號、馬偕醫院旁，適合台北會議餐盒與商務餐盒外送，可開立收據／發票，官方 LINE 預訂，外送範圍請來電確認。`;
+    seoDescription = `${name}均一價 $${price}，${timeLabel}供應。位於雙連街55號、馬偕醫院旁，適合台北會議餐盒與商務餐盒外送，可開立收據，官方 LINE 預訂，外送範圍請來電確認。`;
     faqs = [
       seed.faq,
       {
@@ -132,7 +132,7 @@ function build(seed: Seed): Dish {
       },
       {
         q: `${name}可以訂來開會嗎？外送怎麼確認？`,
-        a: `可以。御食餐盒是會議商務首選，可開立收據／發票，方便報帳。${DELIVERY_FAQ_ANSWER}`,
+        a: `可以。御食餐盒是會議商務首選，可開立收據，方便報帳。${DELIVERY_FAQ_ANSWER}`,
       },
     ];
   } else if (category === "onigiri") {
@@ -170,7 +170,7 @@ function build(seed: Seed): Dish {
   let highlight: string;
   if (category === "bento") {
     answerLead = `摳門製研所的「${name}」是會議餐盒，御食餐盒均一價 $${price}，${timeLabel}供應。店址在${address}。`;
-    highlight = "台北會議餐盒首選，均一價好請款，可開立收據／發票";
+    highlight = "台北會議餐盒首選，均一價好請款，可開立收據";
   } else if (category === "onigiri") {
     answerLead = `摳門製研所的「${name}」是三角御結，均一價 $${price}，適合當早餐、下午茶，${timeLabel}供應，帶了就走、方便快速。店址在${address}。`;
     highlight = "歸類在早餐、下午茶，主打「帶了就走、方便快速」";

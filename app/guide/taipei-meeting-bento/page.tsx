@@ -10,7 +10,7 @@ import { SITE } from "@/lib/data";
 const PATH = "/guide/taipei-meeting-bento";
 const title = "台北會議餐盒怎麼挑？訂幾個能外送、怎麼報帳？2026 最新完整解析｜摳門製研所";
 const description =
-  "雙連站、馬偕醫院旁的日式會議餐盒，台南越光米、西班牙豬肉、蔬菜每日新鮮配送，4 款葷食均一價 $150，可開收據／發票。介紹每款特色、配菜、外送門檻與訂購方式。";
+  "雙連站、馬偕醫院旁的日式會議餐盒，台南越光米、西班牙豬肉、蔬菜每日新鮮配送，4 款葷食均一價 $150，可開收據。介紹每款特色、配菜、外送門檻與訂購方式。";
 
 export const metadata: Metadata = {
   title,
@@ -39,7 +39,7 @@ const FAQ = [
   { q: "臨時要開會，今天訂今天送可以嗎？", a: "外送不接受當天預約，請前一天預約。" },
   { q: "會議餐盒的食材是哪裡來的？", a: "米用台南越光米，豬肉是西班牙豬肉，蔬菜每日新鮮配送，醬料店內自製。" },
   { q: "同事有人吃素，可以葷素混著訂嗎？", a: "可以，訂購時告知人數與葷素數量，蛋奶素可選日式烤素排御食盒（不含肉類，非全素）。" },
-  { q: "行政要報帳，可以開發票打統編嗎？", a: "可以，企業行號訂購可開立收據或發票，請告知抬頭與統一編號。" },
+  { q: "行政要報帳，可以開收據嗎？", a: "可以，本店提供收據（不開發票），請訂購時告知收據抬頭。" },
   { q: "想自己去拿，店在哪、幾點開？", a: `${SITE.address}，${SITE.openDaysLabel} ${SITE.opens}–${SITE.closes}。` },
 ];
 
@@ -114,7 +114,7 @@ export default function Page() {
 
         <section id="answer" className="mt-8 scroll-mt-24 rounded border border-brand/15 bg-white/60 p-5">
           <h2 className="font-serif text-xl font-bold text-brand">先看答案</h2>
-          <p className="mt-2"><strong>會議餐盒每盒 $150 均一價，葷食 4 款加蛋奶素 1 款，可開發票，前一天預約，1 公里內滿 $1,000 免運外送。</strong></p>
+          <p className="mt-2"><strong>會議餐盒每盒 $150 均一價，葷食 4 款加蛋奶素 1 款，可開收據，前一天預約，1 公里內滿 $1,000 免運外送。</strong></p>
         </section>
 
         <h2 id="what" className="mt-10 scroll-mt-24 font-serif text-2xl font-bold text-brand">會議餐盒跟一般便當有什麼不同？</h2>
@@ -126,7 +126,7 @@ export default function Page() {
             <thead><tr className="border-b border-brand/15 text-left text-ink-soft"><th className="py-2">比較項目</th><th className="py-2">摳門會議餐盒</th><th className="py-2">一般便當</th></tr></thead>
             <tbody>
               <tr className="border-b border-brand/10"><td className="py-2">價格</td><td className="py-2">5 款均一價 $150</td><td className="py-2">依菜色不同</td></tr>
-              <tr className="border-b border-brand/10"><td className="py-2">報帳</td><td className="py-2">可開收據／發票</td><td className="py-2">視店家而定</td></tr>
+              <tr className="border-b border-brand/10"><td className="py-2">報帳</td><td className="py-2">可開收據</td><td className="py-2">視店家而定</td></tr>
               <tr className="border-b border-brand/10"><td className="py-2">葷素</td><td className="py-2">豚肉、雞肉、蛋奶素可混訂</td><td className="py-2">視店家而定</td></tr>
               <tr><td className="py-2">外送</td><td className="py-2">前一天預約，達門檻免運</td><td className="py-2">視店家而定</td></tr>
             </tbody>
@@ -195,7 +195,7 @@ export default function Page() {
           <li><strong>店家確認</strong>：回覆距離、金額是否達門檻，以及口味分配。</li>
           <li><strong>準時送達或到店取</strong>：雙連捷運站 2 號出口步行約 4 分鐘。</li>
         </ol>
-        <p className="mt-4 mb-4">一盒均一價 $150，不用依口味算價差，金額一眼就能算；企業行號可開收據或發票。可加購桂花烏龍 $40、復刻紅茶 $30。</p>
+        <p className="mt-4 mb-4">一盒均一價 $150，不用依口味算價差，金額一眼就能算；企業行號可開收據。可加購桂花烏龍 $40、復刻紅茶 $30。</p>
         <DeliveryTiers />
 
         <h2 id="faq" className="mt-10 scroll-mt-24 font-serif text-2xl font-bold text-brand">網友常見問題 Q&amp;A</h2>
@@ -209,7 +209,7 @@ export default function Page() {
         </div>
 
         <h2 id="summary" className="mt-10 scroll-mt-24 font-serif text-2xl font-bold text-brand">總結：會議餐交給摳門製研所</h2>
-        <p className="mt-2"><strong>同價好算、可開發票、葷素都有，前一天預約就能免運送到。</strong></p>
+        <p className="mt-2"><strong>同價好算、可開收據、葷素都有，前一天預約就能免運送到。</strong></p>
         <p className="mt-2">訂會議餐最怕當天才發現送不到、口味分不均、報帳卡關。提早一天跟我們說人數和葷素，其他交給我們。</p>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
