@@ -87,7 +87,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 
 <div class="notice">
 選好餐點與數量，總計會自動計算；按「送出訂單」後，<span id="how">訂單會直接送到店家</span>，<b>店家回覆確認後才算訂購完成</b>。<br>
-外送<b>僅供商務餐盒</b>（御食餐盒，飲品可加購），<span class="pickup-text">三角御結與炒麵請到店自取。</span>外送需<b>前一天預約</b>（不接受當天外送），<b>外送時間 11:00 起、最低 $1,000</b>，達門檻免運：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5 公里以上滿 $2,500。
+外送<b>僅供商務餐盒</b>（御食餐盒，飲品可加購），<span class="pickup-text">三角御結與炒麵請到店自取。</span>外送需<b>前一天預約</b>（不接受當天外送），<b>外送時間 10:00 起、最低 $1,000</b>，達門檻免運：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5 公里以上滿 $2,500。
 </div>
 
 <section>
@@ -109,7 +109,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 
 <div class="grid">
 <div><label id="date-label">外送日期</label><input type="date" id="f-date"></div>
-<div><label id="time-label">外送時間（11:00 起）</label><input type="time" id="f-time" min="11:00"></div>
+<div><label id="time-label">外送時間（10:00 起）</label><input type="time" id="f-time" min="10:00"></div>
 </div>
 
 <div id="place-wrap">
@@ -278,8 +278,8 @@ $("seg-delivery").classList.toggle("on", m==="delivery");
 $("seg-pickup").classList.toggle("on", m==="pickup");
 $("place-wrap").style.display = m==="delivery"? "": "none";
 $("date-label").textContent = m==="delivery"? "外送日期": "取餐日期";
-$("time-label").textContent = m==="delivery"? "外送時間（11:00 起）": "取餐時間";
-$("f-time").min = m==="delivery"? "11:00": "";
+$("time-label").textContent = m==="delivery"? "外送時間（10:00 起）": "取餐時間";
+$("f-time").min = m==="delivery"? "10:00": "";
 update();
 }
 $("seg-delivery").onclick = () => setMode("delivery");
@@ -304,7 +304,7 @@ if(t>=1000) return "已達 $1,000：1 公里內可外送，免運費";
 return t? `還差 ${money(1000-t)} 達外送最低門檻 $1,000，未達門檻無法送出${PICKUP_ENABLED? "（可加購餐點湊額，或改到店自取）": "（可加購餐點湊額）"}`
 : "外送門檻：1km內 $1,000｜1–3km $1,500｜3–5km $2,000｜5km以上 $2,500";
 }
-const DELIVERY_START = 11*60; /* 外送時間 11:00 起 */
+const DELIVERY_START = 10*60; /* 外送時間 10:00 起 */
 function deliveryTooEarly(time){
 if(state.mode!=="delivery" || !time) return false;
 const [h,m] = time.split(":").map(Number);
@@ -327,7 +327,7 @@ w.push("所選時間已經過去，請改選稍晚的時間或來電 02-2799-073
 }
 }
 if(deliveryTooEarly(time))
-w.push("外送時間從 11:00 開始，請改選 11:00 之後的時間。");
+w.push("外送時間從 10:00 開始，請改選 10:00 之後的時間。");
 if(time){
 const [h,m] = time.split(":").map(Number), mins = h*60+m;
 MENU.forEach(sec => {
@@ -454,7 +454,7 @@ if(d < today) errs.push("日期已過去，請重新選擇");
 else if(state.mode==="delivery" && d.getTime()===today.getTime()) errs.push("外送需前一天預約，請改選日期");
 }
 if(!$("f-time").value) errs.push("請選時間");
-if(deliveryTooEarly($("f-time").value)) errs.push("外送時間從 11:00 開始，請改選 11:00 之後的時間");
+if(deliveryTooEarly($("f-time").value)) errs.push("外送時間從 10:00 開始，請改選 10:00 之後的時間");
 if(state.mode==="delivery" &&!$("f-place").value.trim()) errs.push("請填外送地點");
 if(!$("f-contact").value.trim()) errs.push("請填聯絡人");
 const phone = $("f-phone").value.replace(/[\s-]/g,"");
