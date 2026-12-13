@@ -250,7 +250,7 @@ const DELIVERY_SECTIONS = ["御食餐盒","飲品"];
 function applyModeToMenu(){
 document.querySelectorAll("[data-sec]").forEach(secEl => {
 const allowed = state.mode!=="delivery" || DELIVERY_SECTIONS.includes(secEl.dataset.sec);
-secEl.classList.toggle("pickup-only", !allowed);
+secEl.style.display = allowed? "": "none";
 secEl.querySelectorAll(".qty button").forEach(b => b.disabled = !allowed || soldOut.has(b.dataset.inc||b.dataset.dec));
 });
 $("mode-note").textContent = state.mode==="delivery"
