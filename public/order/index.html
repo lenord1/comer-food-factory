@@ -98,6 +98,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 <div class="mode-note" id="mode-note">外送僅供御食餐盒，飲品可加購；三角御結與日式炒麵請到店自取。</div>
 </section>
 
+<div id="last-wrap" style="display:none;margin:12px 0">
+<button type="button" id="last-btn" style="width:100%;padding:12px;border:1.5px solid var(--red);border-radius:12px;background:#fff;color:var(--red);font-size:15px;font-weight:700;cursor:pointer">帶入上次點的餐點</button>
+</div>
 <div id="menu"></div>
 
 <section>
@@ -137,6 +140,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 <label>備註（選填）</label>
 <input id="f-note" placeholder="例如：素食請分開裝、到樓下請打電話">
 
+<div style="font-size:12.5px;color:var(--muted);margin-top:10px">聯絡資料會記在這支裝置上，下次自動帶入。<button type="button" id="forget" style="border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;font-size:12.5px">清除我的資料</button></div>
 <div class="warn" id="warn"></div>
 <div class="err" id="err"></div>
 
@@ -213,6 +217,33 @@ ${sec.items.map(([name,price,tag]) => `
 document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { state.q[b.dataset.inc] = (state.q[b.dataset.inc]||0)+1; update();});
 document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { state.q[b.dataset.dec] = Math.max(0,(state.q[b.dataset.dec]||0)-1); update();});
 
+/* ---------- 記住客人資料（只存在客人自己的裝置） ---------- */
+const STORE = "comer-order-v1";
+const FIELDS = ["f-contact","f-phone","f-place","f-receipt","f-invoice","f-utensils"];
+function loadSaved(){ try{ return JSON.parse(localStorage.getItem(STORE)) || null; }catch(e){ return null; } }
+function saveCustomer(){
+const data = { mode: state.mode, fields: {}, q: {} };
+FIELDS.forEach(id => data.fields[id] = $(id).value);
+Object.keys(state.q).forEach(k => { if(state.q[k]) data.q[k] = state.q[k]; });
+try{ localStorage.setItem(STORE, JSON.stringify(data)); }catch(e){}
+}
+
+/* ---------- 店家菜單設定（試算表「菜單」分頁：改價、暫停供應） ---------- */
+const soldOut = new Set();
+async function loadShopMenu(){
+if(!ORDER_API_URL) return;
+try{
+const data = await (await fetch(ORDER_API_URL)).json();
+(data.menu || []).forEach(m => MENU.forEach(sec => sec.items.forEach(item => {
+if(item[0] !== m.name) return;
+const row = document.querySelector(`[data-q="${m.name}"]`).closest(".row");
+if(m.price > 0){ item[1] = m.price; row.querySelector(".price").textContent = money(m.price); }
+if(m.on === false){ soldOut.add(m.name); state.q[m.name] = 0; row.querySelector(".price").textContent = "今日暫停供應"; }
+})));
+applyModeToMenu(); update();
+}catch(e){ /* 讀不到就用頁面內建菜單 */ }
+}
+
 /* ---------- 取餐方式 ---------- */
 /* 外送僅供商務餐盒（御食餐盒），飲品可加購；御結與炒麵僅到店自取 */
 const DELIVERY_SECTIONS = ["御食餐盒","飲品"];
@@ -220,7 +251,7 @@ function applyModeToMenu(){
 document.querySelectorAll("[data-sec]").forEach(secEl => {
 const allowed = state.mode!=="delivery" || DELIVERY_SECTIONS.includes(secEl.dataset.sec);
 secEl.classList.toggle("pickup-only", !allowed);
-secEl.querySelectorAll(".qty button").forEach(b => b.disabled = !allowed);
+secEl.querySelectorAll(".qty button").forEach(b => b.disabled = !allowed || soldOut.has(b.dataset.inc||b.dataset.dec));
 });
 $("mode-note").textContent = state.mode==="delivery"
 ? "外送僅供御食餐盒，飲品可加購；三角御結與日式炒麵請到店自取。"
@@ -468,6 +499,7 @@ $("err").classList.add("show");
 $("err").scrollIntoView({behavior:"smooth", block:"center"});
 return;
 }
+saveCustomer();
 const text = orderText(orderId);
 try{
 if(liffReady && liff.isInClient()){
@@ -507,8 +539,31 @@ catch(e){ ta.focus(); ta.select(); $("copy-btn").textContent = "請長按上方�
 const _now = new Date();
 $("f-date").min = `${_now.getFullYear()}-${String(_now.getMonth()+1).padStart(2,"0")}-${String(_now.getDate()).padStart(2,"0")}`;
 
-applyModeToMenu();
+const saved = loadSaved();
+if(saved){
+FIELDS.forEach(id => { if(saved.fields && saved.fields[id]) $(id).value = saved.fields[id]; });
+$("f-receipt").onchange();
+if(saved.q && Object.keys(saved.q).length) $("last-wrap").style.display = "block";
+}
+$("last-btn").onclick = () => {
+const allowed = MENU.filter(sec => state.mode!=="delivery" || DELIVERY_SECTIONS.includes(sec.title))
+.flatMap(sec => sec.items.map(i => i[0]));
+let skipped = false;
+Object.entries(loadSaved().q).forEach(([name,n]) => {
+if(allowed.includes(name) && !soldOut.has(name)) state.q[name] = n; else skipped = true;
+});
+if(skipped) state.clearedNotice = "部分上次的品項目前無法選（外送不供應或暫停供應），其餘已帶入。";
 update();
+};
+$("forget").onclick = () => {
+try{ localStorage.removeItem(STORE); }catch(e){}
+FIELDS.forEach(id => { const el = $(id); el.value = el.tagName==="SELECT"? el.options[0].value : ""; });
+$("f-receipt").onchange();
+$("last-wrap").style.display = "none";
+update();
+};
+if(saved && saved.mode==="pickup") setMode("pickup"); else { applyModeToMenu(); update(); }
+loadShopMenu();
 </script>
 </body>
 </html>
