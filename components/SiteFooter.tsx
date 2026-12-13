@@ -61,6 +61,8 @@ export default function SiteFooter() {
 
       </div>
       <p className="border-t border-brand/10 px-4 py-4 text-center text-xs text-ink-soft">
+        <a href="/privacy" className="hover:text-brand">隱私權政策</a>　<a href="/terms" className="hover:text-brand">使用條款</a>
+        <br />
         © {new Date().getFullYear()} {SITE.fullName}
       </p>
     </footer>
