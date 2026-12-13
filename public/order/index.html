@@ -494,7 +494,9 @@ try{
 orderId = await recordOrder();
 }catch(e){
 sending = false; $("submit").disabled = false; $("submit").textContent = "送出訂單";
-$("err").textContent = "訂單記錄失敗，請再按一次送出；若持續失敗，請改用 LINE 或來電 02-2799-0735 訂餐。";
+$("err").textContent = /[\u4e00-\u9fff]/.test(e.message)
+? "訂單未送出：" + e.message
+: "訂單記錄失敗，請再按一次送出；若持續失敗，請改用 LINE 或來電 02-2799-0735 訂餐。";
 $("err").classList.add("show");
 $("err").scrollIntoView({behavior:"smooth", block:"center"});
 return;
