@@ -141,6 +141,11 @@ const BENTO_PHOTO: Record<string, string> = {
   "七味照燒雞御食盒": "/menu/bento-shichimi-chicken.jpg",
 };
 
+const NOODLE_PHOTO: Record<string, string> = {
+  "柚香炙燒豚肉炒麵": "/menu/yakisoba.jpg",
+  "味噌奶油明太子豚肉炒麵": "/menu/yakisoba.jpg", // 兩款共用同一張炒麵照
+};
+
 const ONIGIRI_PHOTO: Record<string, string> = {
   "炙燒豚肉飯糰": "/menu/onigiri-aburi-pork.jpg",
   "柚香豚肉飯糰": "/menu/onigiri-yuzu-pork.jpg",
@@ -156,6 +161,7 @@ export function photoFor(categoryId: MenuCategory["id"], item: MenuItem): string
   if (item.tags?.includes("vegan") || item.tags?.includes("veg-friendly")) return undefined;
   if (categoryId === "bento") return BENTO_PHOTO[item.name];
   if (categoryId === "onigiri") return ONIGIRI_PHOTO[item.name];
+  if (categoryId === "noodle") return NOODLE_PHOTO[item.name];
   return undefined;
 }
 
