@@ -211,7 +211,7 @@ export default function TimeSlotMenu() {
                     {photo ? (
                       <ZoomImage
                         src={photo}
-                        alt={`${item.name}示意圖`}
+                        alt={`${item.name}實拍`}
                         sizes="(min-width: 768px) 25vw, 50vw"
                         className="aspect-[4/3] bg-oat"
                       >

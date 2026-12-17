@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronRight, MessageCircle } from "lucide-react";
 import PageShell from "@/components/PageShell";
 import JsonLd from "@/components/JsonLd";
@@ -83,9 +84,19 @@ export default function MenuIndexPage() {
                 <li key={d.slug}>
                   <Link
                     href={`/menu/${d.slug}`}
-                    className="flex h-full items-center justify-between gap-3 rounded border border-brand/15 bg-white/60 p-4 hover:bg-oat"
+                    className="flex h-full items-center justify-between gap-3 overflow-hidden rounded border border-brand/15 bg-white/60 hover:bg-oat"
                   >
-                    <span>
+                    {d.photo && (
+                      <Image
+                        src={d.photo}
+                        alt={`${d.name}實拍`}
+                        width={160}
+                        height={120}
+                        sizes="96px"
+                        className="h-24 w-28 shrink-0 object-cover"
+                      />
+                    )}
+                    <span className={`flex-1 ${d.photo ? "py-3" : "p-4"}`}>
                       <span className="block font-bold">{d.name}</span>
                       {d.vegetarianLabel && (
                         <span className="mt-1 inline-block rounded bg-leaf-soft px-1.5 py-0.5 text-[11px] font-medium text-leaf">
@@ -93,7 +104,7 @@ export default function MenuIndexPage() {
                         </span>
                       )}
                     </span>
-                    <span className="font-num font-bold tabular-nums text-accent">${d.price}</span>
+                    <span className={`font-num font-bold tabular-nums text-accent ${d.photo ? "pr-4" : "pr-4"}`}>${d.price}</span>
                   </Link>
                 </li>
               ))}
