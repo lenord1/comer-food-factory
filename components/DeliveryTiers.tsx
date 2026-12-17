@@ -1,5 +1,9 @@
 import { DELIVERY_RULE_SHORT, DELIVERY_TIERS } from "@/lib/data";
 
+const BOX_PRICE = 150;
+const boxesFor = (min: number) => Math.ceil(min / BOX_PRICE);
+const reach = (range: string) => (range.includes("–") ? range.split("–")[1].replace(" 公里", "") + " 公里內" : range.replace("內", "內"));
+
 /** 外送滿額門檻表（首頁與會議餐盒頁共用） */
 export default function DeliveryTiers() {
   return (
@@ -20,11 +24,17 @@ export default function DeliveryTiers() {
               <td className="py-2">{t.range}</td>
               <td className="py-2 text-right font-num font-bold tabular-nums text-accent">
                 ${t.minimum.toLocaleString("en-US")}
+                <span className="block text-xs font-normal text-ink-soft">約 {boxesFor(t.minimum)} 盒起</span>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+      <p className="mt-3 text-sm">
+        白話換算（每盒 ${BOX_PRICE}）：
+        {DELIVERY_TIERS.filter((t) => t.range !== "北投區").map((t) => `${boxesFor(t.minimum)} 盒可送 ${reach(t.range)}`).join("、")}
+        ；北投區 {boxesFor(DELIVERY_TIERS[DELIVERY_TIERS.length - 1].minimum)} 盒起。
+      </p>
     </div>
   );
 }

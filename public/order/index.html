@@ -70,13 +70,16 @@ border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.6;margin-top:12
 #fallback{display:none;margin-top:12px}
 #fallback textarea{height:210px;font-size:14px;line-height:1.55}
 .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,248,.97);
-border-top:1.5px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+border-top:1.5px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
 .bar-in{max-width:640px;margin:0 auto}
 .bar .line1{display:flex;justify-content:space-between;align-items:baseline}
-.bar .total{font-size:21px;font-weight:900}
-.bar .hint{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
-#submit{width:100%;padding:14px;border:0;border-radius:12px;background:var(--line-green);
-color:#fff;font-size:17px;font-weight:800;cursor:pointer}
+.bar .total{font-size:19px;font-weight:900}
+.bar .hint{font-size:12px;line-height:1.35;color:var(--muted);margin:1px 0 5px}
+.bar .hint.ok{color:#2e7d32;font-weight:700}.bar .hint.bad{color:#c0392b;font-weight:700}
+.line-top{background:#fff;border:1.5px solid var(--line-green);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:14px;line-height:1.6}
+.line-top a{display:block;text-align:center;margin-top:8px;padding:11px;border-radius:10px;background:var(--line-green);color:#fff;font-weight:800;text-decoration:none}
+#submit{width:100%;padding:10px;border:0;border-radius:12px;background:var(--line-green);
+color:#fff;font-size:16px;font-weight:800;cursor:pointer}
 #submit:disabled{background:#b9c4bb;cursor:not-allowed}
 footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;padding:6px 0 14px}
 </style>
@@ -88,6 +91,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 <div class="logo"><div class="seal">摳</div><h1>摳門製研所</h1></div>
 <p>三角御結 × 日式炒麵 × 御食餐盒</p>
 </header>
+
+<div class="line-top"><b>線上填單僅供會議餐盒外送。</b>御結／炒麵快取請用官方 LINE 預約。<a href="https://lin.ee/xAdQuww" target="_blank" rel="noopener" data-line="personal">個人快取預約（御結／炒麵）→ 官方 LINE</a></div>
 
 <div class="notice">
 選好餐點與數量，總計會自動計算；按「送出訂單」後，<span id="how">訂單會直接送到店家</span>，<b>店家回覆確認後才算訂購完成</b>。<br>
@@ -306,13 +311,22 @@ if(n){ total += n*price; count += n; lines.push(`${name} x${n}　${money(n*price
 }));
 return { total, count, lines};
 }
+function boxCount(){ let n=0; for(const k in state.q) if(/御食盒$/.test(k)) n += state.q[k]||0; return n; }
 function thresholdHint(t){
 if(state.mode==="pickup") return "到店自取：台北市大同區雙連街 55 號";
 const need = deliveryMin(), known = areaPlace && $("f-place").value.trim() === areaPlace && areaMeters !== null;
-const where = known? `此地址距摳門約 ${(areaMeters/1000).toFixed(1)} 公里，` : "";
-if(t>=need) return known || need===3000? `${where}已達外送門檻 ${money(need)}，免運費` : "金額依地址距離而定，請查詢可送時段確認門檻";
-return t? `${where}還差 ${money(need-t)} 達外送門檻 ${money(need)}${PICKUP_ENABLED? "（可加購餐點湊額，或改到店自取）": "（可加購餐點湊額）"}`
-: "外送門檻：1km內 $1,000｜1–3km $1,500｜3–5km $2,000｜5–5.5km $2,500｜北投區 $3,000（僅送台北市）";
+const err = areaError();
+$("hint").className = "hint";
+if(err){ $("hint").classList.add("bad"); return "超出外送範圍：" + err; }
+const where = known? `距摳門約 ${(areaMeters/1000).toFixed(1)} 公里，` : "";
+const boxes = boxCount();
+const head = t? `${boxes} 盒・${money(t)}｜` : "";
+if(t>=need && (known || need===3000)){ $("hint").classList.add("ok"); return `${head}${where}可外送（門檻 ${money(need)}，免運費）`; }
+if(t>=need) return `${head}已達 ${money(need)}，請查詢地址確認可否外送`;
+if(!t) return "外送門檻：1km內 $1,000｜1–3km $1,500｜3–5km $2,000｜5–5.5km $2,500｜北投區 $3,000（僅送台北市）";
+$("hint").classList.add("bad");
+const short = need-t;
+return `${head}${where}還差 ${money(short)}（約 ${Math.ceil(short/150)} 盒）達外送門檻 ${money(need)}`;
 }
 const DELIVERY_START = 10*60; /* 外送時間 10:00 起 */
 /* 前一天晚上 9 點（台北時間）截止，不接當天單 */
@@ -381,6 +395,7 @@ $("submit").textContent = `還差 ${money(deliveryMin()-c.total)} 達外送門�
 $("submit").disabled = c.count===0;
 if($("submit").textContent.startsWith("還差")) $("submit").textContent = "送出訂單";
 }
+document.body.style.paddingBottom = (document.querySelector('.bar').offsetHeight + 24) + 'px';
 const w = warnings();
 if(state.clearedNotice){ w.unshift(state.clearedNotice); state.clearedNotice=""; }
 $("warn").textContent = w.join(" ");

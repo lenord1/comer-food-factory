@@ -19,8 +19,13 @@ export default function SiteFooter() {
             <li><Link href="/meeting-bento" className="hover:text-brand">台北會議餐盒訂購</Link></li>
             <li><Link href="/guide/taipei-meeting-bento" className="hover:text-brand">會議餐盒怎麼選</Link></li>
             <li>
-              <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
-                官方 LINE 訂餐
+              <a href={SITE.lineUrl} data-line="personal" target="_blank" rel="noopener noreferrer" className="hover:text-brand">
+                LINE 個人快取預約（御結／炒麵）
+              </a>
+            </li>
+            <li>
+              <a href={SITE.lineUrl} data-line="corporate" target="_blank" rel="noopener noreferrer" className="hover:text-brand">
+                LINE 企業團訂諮詢（會議餐盒）
               </a>
             </li>
             <li>
