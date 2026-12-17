@@ -90,7 +90,7 @@ export default function MeetingBentoPage() {
           name: d.name,
           url: `${SITE.siteUrl}/menu/${d.slug}`,
           offers: { "@type": "Offer", price: String(d.price), priceCurrency: "TWD" },
-          ...(d.isVegetarian ? { suitableForDiet: "https://schema.org/LacOvoVegetarianDiet" } : {}),
+          ...(d.isVegetarian ? { suitableForDiet: "https://schema.org/LactoOvoVegetarianDiet" } : {}),
         })),
       },
       {

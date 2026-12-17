@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
 <title>摳門製研所｜線上點餐</title>
 <link rel="canonical" href="https://www.comer.tw/order">
 <link rel="icon" href="/logo.jpg">
@@ -63,6 +64,9 @@ border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.6;margin-top:
 .err{display:none;background:#fdecea;border:1px solid #f5c6c0;color:#8f1d14;
 border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.6;margin-top:12px}
 .err.show{display:block}
+.req{color:#c0392b}
+.ferr{color:#c0392b;font-size:13px;margin-top:4px}
+.invalid{border-color:#c0392b!important;background:#fff6f5}
 #fallback{display:none;margin-top:12px}
 #fallback textarea{height:210px;font-size:14px;line-height:1.55}
 .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,248,.97);
@@ -108,12 +112,12 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 <h2>訂購資訊</h2>
 
 <div class="grid">
-<div><label id="date-label">外送日期</label><input type="date" id="f-date"></div>
-<div><label id="time-label">外送時間（10:00 起）</label><input type="time" id="f-time" min="10:00" max="17:00"></div>
+<div><label id="date-label">外送日期 <b class="req">*</b></label><input type="date" id="f-date"></div>
+<div><label id="time-label">外送時間（10:00 起） <b class="req">*</b></label><input type="time" id="f-time" min="10:00" max="17:00"></div>
 </div>
 
 <div id="place-wrap">
-<label>外送地址（含樓層，公司名稱請寫在備註）</label>
+<label>外送地址（含樓層，公司名稱請寫在備註） <b class="req">*</b></label>
 <input id="f-place" placeholder="例如：台北市中山區○○路 1 號 5 樓" autocomplete="street-address">
 </div>
 
@@ -125,12 +129,12 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 </div>
 
 <div class="grid">
-<div><label>聯絡人</label><input id="f-contact" autocomplete="name"></div>
-<div><label>電話</label><input id="f-phone" inputmode="tel" autocomplete="tel" placeholder="09xx-xxx-xxx"></div>
+<div><label>聯絡人 <b class="req">*</b></label><input id="f-contact" autocomplete="name"></div>
+<div><label>電話 <b class="req">*</b></label><input id="f-phone" inputmode="tel" autocomplete="tel" placeholder="09xx-xxx-xxx"></div>
 </div>
 
 <div class="grid">
-<div><label>是否需要收據</label>
+<div><label>是否需要收據（本店開收據，非統一發票）</label>
 <select id="f-receipt">
 <option>不需要</option><option>需要收據</option>
 </select></div>
@@ -141,7 +145,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 </div>
 
 <label>備註（選填）</label>
-<input id="f-note" placeholder="例如：素食請分開裝、到樓下請打電話">
+<input id="f-note" placeholder="例如：需開收據，請留公司抬頭／素食請分開裝">
 
 <div style="font-size:12.5px;color:var(--muted);margin-top:10px">聯絡資料會記在這支裝置上，下次自動帶入。<button type="button" id="forget" style="border:0;background:none;color:var(--red);text-decoration:underline;cursor:pointer;font-size:12.5px">清除我的資料</button></div>
 <div class="warn" id="warn"></div>
@@ -284,8 +288,8 @@ applyModeToMenu();
 $("seg-delivery").classList.toggle("on", m==="delivery");
 $("seg-pickup").classList.toggle("on", m==="pickup");
 $("place-wrap").style.display = m==="delivery"? "": "none";
-$("date-label").textContent = m==="delivery"? "外送日期": "取餐日期";
-$("time-label").textContent = m==="delivery"? "外送時間（10:00 起）": "取餐時間";
+$("date-label").innerHTML = (m==="delivery"? "外送日期": "取餐日期") + ' <b class="req">*</b>';
+$("time-label").innerHTML = (m==="delivery"? "外送時間（10:00 起）": "取餐時間") + ' <b class="req">*</b>';
 $("f-time").min = m==="delivery"? "10:00": "";
 update();
 }
@@ -557,12 +561,35 @@ if(LIFF_ID) $("how").textContent = "訂單會直接傳回我們的 LINE";
 else if(ORDER_API_URL) $("how").textContent = "訂單會直接送到店家";
 initLiff();
 
+/* 必填欄位：未填時在該欄位下方標出，並捲到第一個有問題的欄位 */
+function showFieldErrors(){
+document.querySelectorAll(".ferr").forEach(e=>e.remove());
+document.querySelectorAll(".invalid").forEach(e=>e.classList.remove("invalid"));
+const rules = [
+["f-date","請選日期",()=>!$("f-date").value],
+["f-time","請選時間",()=>!$("f-time").value],
+["f-place","請填外送地址",()=>state.mode==="delivery" && !$("f-place").value.trim()],
+["f-contact","請填聯絡人",()=>!$("f-contact").value.trim()],
+["f-phone","請填電話",()=>!$("f-phone").value.trim()]
+];
+let first = null;
+for(const [id,msg,bad] of rules){
+if(!bad()) continue;
+const el = $(id); el.classList.add("invalid");
+const d = document.createElement("div"); d.className="ferr"; d.textContent = "必填：" + msg;
+el.insertAdjacentElement("afterend", d);
+if(!first) first = el;
+}
+if(first) first.scrollIntoView({behavior:"smooth", block:"center"});
+return !!first;
+}
 let sending = false;
 $("submit").onclick = async () => {
 const errs = validate();
+const hadFieldErr = showFieldErrors();
 $("err").textContent = errs.join("；");
 $("err").classList.toggle("show", errs.length>0);
-if(errs.length){ $("err").scrollIntoView({behavior:"smooth", block:"center"}); return;}
+if(errs.length){ if(!hadFieldErr) $("err").scrollIntoView({behavior:"smooth", block:"center"}); return;}
 /* 有提醒事項（週末、當天外送、非供應時段等）時，
    先讓客人看清楚、再按一次才真的送出，避免無效訂單進聊天室 */
 const sw = submitWarnings();

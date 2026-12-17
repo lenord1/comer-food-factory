@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/meeting-bento-taipei", "destination": "/meeting-bento", "statusCode": 301 },
+    { "source": "/guide/how-to-choose-meeting-bento", "destination": "/guide/taipei-meeting-bento", "statusCode": 301 }
+  ]
+}
