@@ -92,7 +92,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 <p>三角御結 × 日式炒麵 × 御食餐盒</p>
 </header>
 
-<div class="line-top"><b>線上填單目前僅供會議餐盒外送。</b>御結／炒麵快取請來電 02-2799-0735。</div>
+<div class="line-top"><b>外送僅供會議餐盒；</b>三角御結、炒麵請選「到店自取」，需前一天預約。</div>
 
 <div class="notice">
 選好餐點與數量，總計會自動計算；按「送出訂單」後，<span id="how">訂單會直接送到店家</span>，<b>店家回覆確認後才算訂購完成</b>。<br>
@@ -207,7 +207,7 @@ const MENU = [
 ];
 
 /* 到店自取開關：要重新開放時改成 true 即可 */
-const PICKUP_ENABLED = false;
+const PICKUP_ENABLED = true;
 const state = { q:{}, mode:"delivery"};
 const $ = id => document.getElementById(id);
 const money = n => "$" + n.toLocaleString("zh-TW");
