@@ -33,12 +33,10 @@ export default function SiteHeader() {
           線上點餐
         </a>
         <a
-          href={SITE.lineUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={SITE.orderUrl}
           className="shrink-0 rounded bg-accent px-3 py-2 text-sm font-bold text-white hover:bg-accent-dark"
         >
-          LINE<span className="hidden sm:inline"> 點餐 / 會議團訂</span>
+          線上點餐
         </a>
         </div>
       </div>

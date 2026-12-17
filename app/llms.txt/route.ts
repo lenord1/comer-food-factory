@@ -14,7 +14,7 @@ export function GET() {
 - 營業：${SITE.openDaysLabel}，${SITE.opens}–${SITE.closes}
 - 外送：${SITE.deliveryNote}
 - Google 地圖：${SITE.googleBusinessUrl}
-- LINE：${SITE.lineUrl}
+- 線上點餐：${u}/order
 - Instagram：${SITE.instagramUrl}
 
 ## 重點頁面

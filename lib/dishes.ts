@@ -105,7 +105,7 @@ function addonsOf(category: DishCategoryId) {
 }
 
 const DELIVERY_FAQ_ANSWER =
-  "外送需前一天 21:00 前預約（不接受當天預約外送），依距離設滿額門檻：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5–5.5 公里滿 $2,500，北投區滿 $3,000（僅外送台北市，北投區以外最遠 5.5 公里），達門檻免運費。請透過官方 LINE 或電話 02-2799-0735 告知地址與數量。";
+  "外送需前一天 21:00 前預約（不接受當天預約外送），依距離設滿額門檻：1 公里內滿 $1,000、1–3 公里滿 $1,500、3–5 公里滿 $2,000、5–5.5 公里滿 $2,500，北投區滿 $3,000（僅外送台北市，北投區以外最遠 5.5 公里），達門檻免運費。請至線上點餐頁填單，或來電 02-2799-0735。";
 
 function build(seed: Seed): Dish {
   const { category, name } = seed;
@@ -123,7 +123,7 @@ function build(seed: Seed): Dish {
 
   if (category === "bento") {
     seoTitle = `${name}｜$${price} 台北會議餐盒外送・雙連街55號馬偕醫院旁｜摳門製研所`;
-    seoDescription = `${name}均一價 $${price}，${timeLabel}供應。位於雙連街55號、馬偕醫院旁，適合台北會議餐盒與商務餐盒外送，可開立收據，官方 LINE 預訂，外送範圍請來電確認。`;
+    seoDescription = `${name}均一價 $${price}，${timeLabel}供應。位於雙連街55號、馬偕醫院旁，適合台北會議餐盒與商務餐盒外送，可開立收據，線上預訂，外送範圍請來電確認。`;
     faqs = [
       seed.faq,
       {
@@ -137,7 +137,7 @@ function build(seed: Seed): Dish {
     ];
   } else if (category === "onigiri") {
     seoTitle = `${name}｜$${price} 馬偕醫院外帶早餐・雙連站拿了就走｜摳門製研所`;
-    seoDescription = `${name}均一價 $${price}，${timeLabel}供應（午後最晚至 16:30）。早餐、下午茶首選，帶了就走、方便快速。雙連街55號、馬偕醫院旁，官方 LINE 預先點餐免排隊，也適合會議點心餐盒。`;
+    seoDescription = `${name}均一價 $${price}，${timeLabel}供應（午後最晚至 16:30）。早餐、下午茶首選，帶了就走、方便快速。雙連街55號、馬偕醫院旁，官方 線上預先點餐免排隊，也適合會議點心餐盒。`;
     faqs = [
       seed.faq,
       {
@@ -146,12 +146,12 @@ function build(seed: Seed): Dish {
       },
       {
         q: `想外帶${name}，怎麼取餐最快？`,
-        a: "先用官方 LINE 點餐並約好取餐時間，再到雙連街55號報上姓名即可取餐，不用排隊。從雙連捷運站 2 號出口步行約 4 分鐘，馬偕紀念醫院旁步行約 3 分鐘。",
+        a: "先用線上點餐並約好取餐時間，再到雙連街55號報上姓名即可取餐，不用排隊。從雙連捷運站 2 號出口步行約 4 分鐘，馬偕紀念醫院旁步行約 3 分鐘。",
       },
     ];
   } else {
     seoTitle = `${name}｜$${price} 日式炒麵外帶・雙連站馬偕醫院旁｜摳門製研所`;
-    seoDescription = `${name}均一價 $${price}，${timeLabel}供應，可加購炙燒起司 +$20、加豬肉 +$30。雙連街55號、馬偕醫院旁，官方 LINE 預先點餐，外帶拿了就走。`;
+    seoDescription = `${name}均一價 $${price}，${timeLabel}供應，可加購炙燒起司 +$20、加豬肉 +$30。雙連街55號、馬偕醫院旁，線上預先點餐，外帶拿了就走。`;
     faqs = [
       seed.faq,
       {
@@ -160,7 +160,7 @@ function build(seed: Seed): Dish {
       },
       {
         q: `${name}可以外帶或外送嗎？`,
-        a: `可以外帶，建議先用官方 LINE 點餐、約好取餐時間，到店免排隊取餐。${DELIVERY_FAQ_ANSWER}`,
+        a: `可以外帶，建議先用線上點餐、約好取餐時間，到店免排隊取餐。${DELIVERY_FAQ_ANSWER}`,
       },
     ];
   }

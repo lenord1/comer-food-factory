@@ -214,13 +214,11 @@ export default async function DishPage({ params }: Props) {
               {isBento ? (
                 <>
                   <a
-                    href={SITE.lineUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={SITE.orderUrl}
                     className={ctaPrimary}
                   >
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                    預訂會議餐盒外送（LINE）
+                    線上預訂會議餐盒外送
                   </a>
                   <a
                     href="/menu.jpg"
@@ -234,13 +232,11 @@ export default async function DishPage({ params }: Props) {
               ) : (
                 <>
                   <a
-                    href={SITE.lineUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={SITE.orderUrl}
                     className={ctaPrimary}
                   >
                     <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                    LINE 預先點餐免排隊
+                    線上預先點餐免排隊
                   </a>
                   <a href={SITE.phoneHref} className={ctaSecondary}>
                     <Phone className="h-5 w-5" aria-hidden="true" />

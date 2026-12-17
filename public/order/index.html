@@ -7,7 +7,7 @@
 <title>摳門製研所｜線上點餐</title>
 <link rel="canonical" href="https://www.comer.tw/order">
 <link rel="icon" href="/logo.jpg">
-<meta name="description" content="三角御結、日式炒麵、御食餐盒線上點餐，選好數量自動計算總計，送出後直接傳回 LINE 官方帳號。">
+<meta name="description" content="三角御結、日式炒麵、御食餐盒線上點餐，選好數量自動計算總計，送出後直接送到店家。">
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
 :root{
@@ -92,7 +92,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 <p>三角御結 × 日式炒麵 × 御食餐盒</p>
 </header>
 
-<div class="line-top"><b>線上填單僅供會議餐盒外送。</b>御結／炒麵快取請用官方 LINE 預約。<a href="https://lin.ee/xAdQuww" target="_blank" rel="noopener" data-line="personal">個人快取預約（御結／炒麵）→ 官方 LINE</a></div>
+<div class="line-top"><b>線上填單目前僅供會議餐盒外送。</b>御結／炒麵快取請來電 02-2799-0735。</div>
 
 <div class="notice">
 選好餐點與數量，總計會自動計算；按「送出訂單」後，<span id="how">訂單會直接送到店家</span>，<b>店家回覆確認後才算訂購完成</b>。<br>
@@ -158,11 +158,11 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7;pad
 
 <div id="success" style="display:none;background:#e8f7ee;border:1.5px solid #06c755;border-radius:12px;padding:14px;margin-top:12px;line-height:1.7"></div>
 <div id="fallback">
-<label>訂單內容（請複製後貼回 LINE 傳送）</label>
+<label>訂單內容（請複製後來電或傳給店家）</label>
 <textarea id="fallback-text" readonly></textarea>
 <button type="button" id="copy-btn" style="width:100%;margin-top:8px;padding:12px;border:0;border-radius:10px;background:var(--red);color:#fff;font-size:15px;font-weight:700;cursor:pointer">複製訂單</button>
-<a href="https://lin.ee/xAdQuww" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px;padding:12px;border-radius:10px;background:var(--line-green);color:#fff;font-weight:700;text-decoration:none">開啟官方 LINE 貼上傳送</a>
-<div style="font-size:13px;color:var(--red);font-weight:700;margin-top:6px;text-align:center">訂單尚未送出：請複製後到 LINE 貼上傳送。</div>
+<a href="tel:+886227990735" style="display:block;text-align:center;margin-top:8px;padding:12px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none">來電 02-2799-0735 訂餐</a>
+<div style="font-size:13px;color:var(--red);font-weight:700;margin-top:6px;text-align:center">訂單尚未送出：請複製內容後來電訂餐。</div>
 </div>
 </section>
 
@@ -626,7 +626,7 @@ orderId = await recordOrder();
 sending = false; $("submit").disabled = false; $("submit").textContent = "送出訂單";
 $("err").textContent = /[\u4e00-\u9fff]/.test(e.message)
 ? "訂單未送出：" + e.message
-: "訂單記錄失敗，請再按一次送出；若持續失敗，請改用 LINE 或來電 02-2799-0735 訂餐。";
+: "訂單記錄失敗，請再按一次送出；若持續失敗，請來電 02-2799-0735 訂餐。";
 $("err").classList.add("show");
 $("err").scrollIntoView({behavior:"smooth", block:"center"});
 return;
@@ -663,7 +663,7 @@ sending = false;
 };
 $("copy-btn").onclick = async () => {
 const ta = $("fallback-text");
-try{ await navigator.clipboard.writeText(ta.value); $("copy-btn").textContent = "已複製，貼回 LINE 傳送即可";}
+try{ await navigator.clipboard.writeText(ta.value); $("copy-btn").textContent = "已複製，請來電或傳給店家";}
 catch(e){ ta.focus(); ta.select(); $("copy-btn").textContent = "請長按上方文字複製";}
 };
 

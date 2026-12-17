@@ -47,7 +47,7 @@ const EXAMPLES = [7, 10, 14, 17].map((n) => {
 });
 
 const STEPS = [
-  { title: "前一天 21:00 前用 LINE 告知", body: "日期、送達時間、地址、人數與葷素數量（蛋奶素請註明）。外送不接受當天預約。" },
+  { title: "前一天 21:00 前線上填單", body: "日期、送達時間、地址、人數與葷素數量（蛋奶素請註明）。外送不接受當天預約。" },
   { title: "店家回覆確認", body: "確認送達距離、金額是否達外送門檻，以及餐盒口味分配。" },
   { title: "提供收據資訊", body: "需要報帳請告知收據抬頭。" },
   { title: "依約送達或到店自取", body: `午間 ${NOON?.timeLabel ?? "11:40–14:00"} 供應，自取地點：${SITE.address}。` },
@@ -165,13 +165,11 @@ export default function MeetingBentoPage() {
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
-                href={SITE.lineUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={SITE.orderUrl}
                 className="inline-flex items-center justify-center gap-2 rounded bg-accent px-5 py-3 font-bold text-white hover:bg-accent-dark"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                LINE 預訂會議餐盒
+                線上預訂會議餐盒
               </a>
               <a
                 href="/menu.jpg"

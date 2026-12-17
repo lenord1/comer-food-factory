@@ -28,6 +28,7 @@ export default function Analytics() {
         page_path: window.location.pathname,
       };
       if (href.includes("lin.ee")) gtag("event", "line_click", { ...params, line_intent: link.getAttribute("data-line") ?? "general" });
+      else if (href === "/order" || href.endsWith("/order")) gtag("event", "order_click", params);
       else if (href.startsWith("tel:")) gtag("event", "phone_click", params);
       else if (href.endsWith("/menu.jpg")) gtag("event", "menu_download", params);
     };

@@ -107,7 +107,7 @@ const jsonLd = {
     "@type": "OrderAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: SITE.lineUrl,
+      urlTemplate: `${SITE.siteUrl}/order`,
       actionPlatform: [
         "http://schema.org/DesktopWebPlatform",
         "http://schema.org/MobileWebPlatform",

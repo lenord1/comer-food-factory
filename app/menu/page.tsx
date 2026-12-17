@@ -9,7 +9,7 @@ import { DISHES, DISH_CATEGORIES, DRINK_PAIRINGS } from "@/lib/dishes";
 
 const title = "完整菜單｜三角御結、日式炒麵、御食餐盒｜摳門製研所 雙連街55號";
 const description =
-  "摳門製研所完整菜單：三角御結 $70、日式炒麵 $130、御食餐盒 $150 均一價。雙連街55號、馬偕醫院旁，會議餐盒可開立收據，官方 LINE 預訂。";
+  "摳門製研所完整菜單：三角御結 $70、日式炒麵 $130、御食餐盒 $150 均一價。雙連街55號、馬偕醫院旁，會議餐盒可開立收據，線上預訂。";
 
 export const metadata: Metadata = {
   title,
@@ -113,13 +113,11 @@ export default function MenuIndexPage() {
         ))}
 
         <a
-          href={SITE.lineUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={SITE.orderUrl}
           className="mt-10 inline-flex items-center gap-2 rounded bg-accent px-5 py-3 font-bold text-white hover:bg-accent-dark"
         >
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
-          官方 LINE 點餐
+          線上點餐
         </a>
       </main>
     </PageShell>

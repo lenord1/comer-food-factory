@@ -189,7 +189,7 @@ export default function Page() {
         <p className="mt-2">「對自己摳門，對客人大方」：能省的是店裡的開銷，不是食材。</p>
 
         <h2 id="steps" className="mt-10 scroll-mt-24 font-serif text-2xl font-bold text-brand">怎麼訂？3 步驟與外送門檻</h2>
-        <p className="mt-2"><strong>前一天 21:00 前用 LINE 或電話預約，達距離門檻就免運送到。</strong></p>
+        <p className="mt-2"><strong>前一天 21:00 前線上填單或電話預約，達距離門檻就免運送到。</strong></p>
         <ol className="mt-3 list-decimal space-y-2 pl-5">
           <li><strong>前一天 21:00 前預約</strong>：告知日期、送達時間、地址、人數與葷素數量。</li>
           <li><strong>店家確認</strong>：回覆距離、金額是否達門檻，以及口味分配。</li>
@@ -213,8 +213,8 @@ export default function Page() {
         <p className="mt-2">訂會議餐最怕當天才發現送不到、口味分不均、報帳卡關。提早一天跟我們說人數和葷素，其他交給我們。</p>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <a href={SITE.lineUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded bg-brand px-5 py-3 font-bold text-white">
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />官方 LINE 團訂
+          <a href={SITE.orderUrl} className="inline-flex items-center justify-center gap-2 rounded bg-brand px-5 py-3 font-bold text-white">
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />線上預訂團訂
           </a>
           <a href={SITE.phoneHref} className="inline-flex items-center justify-center gap-2 rounded border border-brand px-5 py-3 font-bold text-brand">
             <Phone className="h-5 w-5" aria-hidden="true" />{SITE.phoneDisplay}

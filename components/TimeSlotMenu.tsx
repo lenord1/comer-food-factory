@@ -40,17 +40,17 @@ const HOURS_TEXT = `${SITE.openDaysLabel} ${SITE.opens}–${SITE.closes}`;
 function getStatus({ weekday, min }: { weekday: number; min: number }): Status {
   const openDay = weekday >= 1 && weekday <= 5;
   if (!openDay) {
-    return { kind: "closed", message: `週六、日公休，週一 ${SITE.opens} 開始供應。可先用官方 LINE 預約。` };
+    return { kind: "closed", message: `週六、日公休，週一 ${SITE.opens} 開始供應。可先用線上點餐。` };
   }
   if (min < MORNING.startMin) {
-    return { kind: "closed", message: `尚未開始營業，今天 ${SITE.opens} 開始供應。可先用官方 LINE 預約。` };
+    return { kind: "closed", message: `尚未開始營業，今天 ${SITE.opens} 開始供應。可先用線上點餐。` };
   }
   if (min < MORNING.endMin) return { kind: "open", slot: "morning" };
   if (min < NOON.startMin) return { kind: "soon", slot: "noon" };
   if (min < NOON.endMin) return { kind: "open", slot: "noon" };
   if (min < AFTERNOON.endMin) return { kind: "open", slot: "afternoon" };
   const next = weekday === 5 ? "下週一" : "明天";
-  return { kind: "closed", message: `今日已打烊，${next} ${SITE.opens} 開始供應。可先用官方 LINE 預約。` };
+  return { kind: "closed", message: `今日已打烊，${next} ${SITE.opens} 開始供應。可先用線上點餐。` };
 }
 
 /** 各時段推薦：只用菜單上有的品項 */
@@ -96,7 +96,7 @@ export default function TimeSlotMenu() {
       {status && (() => {
         const pickSlot: SlotId = status.kind === "closed" ? "morning" : status.slot;
         const heading =
-          status.kind === "open" ? "現在推薦" : status.kind === "soon" ? "午餐推薦（11:40 開始）" : "下次開店推薦（可先 LINE 預約）";
+          status.kind === "open" ? "現在推薦" : status.kind === "soon" ? "午餐推薦（11:40 開始）" : "下次開店推薦（可先線上預約）";
         return (
           <section aria-label={heading} className="mb-4 rounded border border-accent/30 bg-paper p-4">
             <h3 className="font-serif text-base font-bold text-brand">{heading}</h3>
@@ -269,9 +269,7 @@ export default function TimeSlotMenu() {
                             詳細介紹
                           </Link>
                           <a
-                            href={SITE.lineUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href={SITE.orderUrl}
                             className="mt-1.5 block rounded bg-accent px-2 py-1.5 text-center text-xs font-bold text-white hover:bg-accent-dark"
                           >
                             直接點餐

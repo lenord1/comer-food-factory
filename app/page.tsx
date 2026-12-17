@@ -54,9 +54,7 @@ export default function Home() {
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <a
-                href={SITE.lineUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={SITE.orderUrl}
                 className="group rounded border border-brand/15 bg-white/60 p-5 transition-colors hover:bg-oat"
               >
                 <Store className="h-6 w-6 text-brand" aria-hidden="true" />
@@ -66,7 +64,7 @@ export default function Home() {
                 <p className="mt-1 text-sm text-ink-soft">預約免排隊，到店秒取</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 rounded bg-accent px-3 py-2 text-sm font-bold text-white group-hover:bg-accent-dark">
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  官方 LINE 預約
+                  線上點餐
                 </span>
               </a>
               <Link
@@ -184,9 +182,7 @@ export default function Home() {
           </div>
 
           <a
-            href={SITE.lineUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={SITE.orderUrl}
             className="mt-6 inline-flex items-center gap-2 rounded bg-accent px-5 py-3 font-bold text-white hover:bg-accent-dark"
           >
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -218,13 +214,11 @@ export default function Home() {
               ))}
             </ol>
             <a
-              href={SITE.lineUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={SITE.orderUrl}
               className="mt-6 inline-flex items-center gap-2 rounded bg-accent px-5 py-3 font-bold text-white hover:bg-accent-dark"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              官方 LINE 點餐
+              線上點餐
             </a>
           </div>
         </section>
